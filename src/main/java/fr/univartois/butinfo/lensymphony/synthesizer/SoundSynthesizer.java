@@ -2,6 +2,10 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+/**
+ * Sound Synthesizer class implementing the NoteSynthesizer interface
+ * made to make a pure sound
+ */
 public class SoundSynthesizer implements NoteSynthesizer {
 	
 	/**
