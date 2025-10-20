@@ -13,14 +13,14 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
 public class SoundSynthesizer implements NoteSynthesizer {
 	
 	
-	private static final SoundSynthesizer INSTANCE = new SoundSynthesizer();
+	private static final NoteSynthesizer INSTANCE = new SoundSynthesizer();
 	
 	
 	private SoundSynthesizer() {
 		
 	}
 	
-	public static SoundSynthesizer getInstance() {
+	public static NoteSynthesizer getInstance() {
 		return INSTANCE;
 	}
 	/**
