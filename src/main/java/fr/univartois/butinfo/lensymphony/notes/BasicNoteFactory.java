@@ -34,7 +34,27 @@ import java.util.List;
  * @version 0.1.0
  */
 public class BasicNoteFactory implements AbstractNoteFactory {
-    
+	 /**
+     * The unique instance of the factory 
+     */
+    private static final BasicNoteFactory INSTANCE = new BasicNoteFactory();
+
+    /**
+     * Private constructor to prevent instantiation from outside.
+     */
+    private BasicNoteFactory() {
+        
+    }
+
+    /**
+     * Returns the unique instance of the BasicNoteFactory.
+     * Creates the instance if it doesn't exist yet.
+     *
+     * @return The unique instance of BasicNoteFactory.
+     */
+    public static BasicNoteFactory getInstance() {
+        return INSTANCE;
+    }
     /**
      * Creates a rest with the given value.
      *

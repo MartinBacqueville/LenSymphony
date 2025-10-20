@@ -50,7 +50,7 @@ public final class Example {
      * The note factory used to create notes.
      * TODO: You have to set it with your own implementation.
      */
-    private static AbstractNoteFactory noteFactory = new BasicNoteFactory();
+    private static AbstractNoteFactory noteFactory = BasicNoteFactory.getInstance();
 
     /**
      * The note synthesizer used to synthesize notes.
