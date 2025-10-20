@@ -11,18 +11,30 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @version 1.0.1
  */
 public class SoundSynthesizer implements NoteSynthesizer {
-	
-	
-	private static final NoteSynthesizer INSTANCE = new SoundSynthesizer();
-	
-	
-	private SoundSynthesizer() {
-		
-	}
-	
-	public static NoteSynthesizer getInstance() {
-		return INSTANCE;
-	}
+
+    /** 
+     * The single instance of the SoundSynthesizer. 
+     */
+    private static final NoteSynthesizer INSTANCE = new SoundSynthesizer();
+
+    /**
+     * Private constructor to prevent external instantiation.
+     * 
+     * This enforces the singleton design pattern.
+     * 
+     */
+    private SoundSynthesizer() {
+    }
+
+    /**
+     * Returns the single instance of the  SoundSynthesizer.
+     *
+     * @return the singleton instance of  SoundSynthesizer
+     */
+    public static NoteSynthesizer getInstance() {
+        return INSTANCE;
+    }
+    
 	/**
 	 * Synthesizes a sound based of a certain @param note , @param tempo and @param volume
 	 * returns an audio signal in the form of an array of sample values
