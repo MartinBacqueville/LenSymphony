@@ -1,5 +1,5 @@
 package fr.univartois.butinfo.lensymphony.synthetizer;
 
-public class SoundSynthetizerTest {
-
+public class SoundSynthesizerTest {
+	int a;
 }
