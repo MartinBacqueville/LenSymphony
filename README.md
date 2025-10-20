@@ -148,15 +148,15 @@ LenSymphony ..> MusicXMLSaxParser : uses
 |--------------------------------------------------------|-----------------------------|-----------|
 | Representation of a note's pitch (name + octave)       |                             |           |
 | Representation of a note/silence value                 |                             |           |
-| Representation of a musical note                       |                             |           |
-| Representation of a silence                            |                             |           |
+| Representation of a musical note                       |                             |Martin Bacqueville|
+| Representation of a silence                            |                             |Martin Bacqueville|
 | Representation of a point on a note                    |                             |           |
 | Representation of a tie between notes                  |                             |           |
 | Representation of a staff                              |                             |           |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
 | Creation of musical elements (notes, silences)         |                             |           |
-| Generation of the "pure" sound for a note              |                             |           |
+| Generation of the "pure" sound for a note              |                             |Léo Morel  |
 | Addition of harmonics to the sound of a note           |                             |           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
