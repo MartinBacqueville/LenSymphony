@@ -10,147 +10,136 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
-hide empty members
+skinparam classAttributeIconSize 0
 
-' -------------------- '
-' Note representations '
-' -------------------- '
-
+' ===== ENUMS =====
 enum NoteValue {
-    + {static} WHOLE
-    + {static} HALF
-    + {static} QUARTER
-    + {static} EIGHTH
-    + {static} SIXTEENTH
-    + {static} THIRTY_SECOND
-    + {static} SIXTY_FOURTH
-    + {static} ONE_HUNDRED_TWENTY_EIGHTH
-    + {static} TWO_HUNDRED_FIFTY_SIXTH
-    - fractionOfWhole
-    - type
-
-    ~ NoteValue(fractionOfWhole: double, type: String)
-    + duration(tempo: int): int
-    + {static} fromString(type: String): NoteValue
+    WHOLE
+    HALF
+    QUARTER
+    EIGHTH
+    SIXTEENTH
+    THIRTY_SECOND
+    SIXTY_FOURTH
+    ONE_HUNDRED_TWENTY_EIGHTH
+    TWO_HUNDRED_FIFTY_SIXTH
+    +fractionOfWhole(): double
+    +duration(tempo: int): int
+    +fromString(type: String): NoteValue
 }
 
 enum PitchClass {
-    + {static} C
-    + {static} C_SHARP_D_FLAT
-    + {static} D
-    + {static} D_SHARP_E_FLAT
-    + {static} E
-    + {static} F
-    + {static} F_SHARP_G_FLAT
-    + {static} G
-    + {static} G_SHARP_A_FLAT
-    + {static} A
-    + {static} A_SHARP_B_FLAT
-    + {static} B
-
-    + {static} fromName(name: String): PitchClass
+    C
+    C_SHARP_D_FLAT
+    D
+    D_SHARP_E_FLAT
+    E
+    F
+    F_SHARP_G_FLAT
+    G
+    G_SHARP_A_FLAT
+    A
+    A_SHARP_B_FLAT
+    B
+    +fromName(name: String): PitchClass
 }
 
+' ===== CORE CLASSES =====
 class NotePitch {
-    - {static} NB_OCTAVES: int
-    - {static} NOTE_PITCHES: Map<PitchClass, NotePitch[]>
-    - pitchClass: PitchClass
-    - octave: int
-    - frequency: double
-
-    - NotePitch(pitchClass: PitchClass, octave: int, frequency: double)
-    + {static} of(pitchClass: PitchClass, octave: int): NotePitch
-    + {static} of(pitchClass: PitchClass, octave: int, alteration: int): NotePitch
-    + alter(alteration: int): NotePitch
-    + flat(): NotePitch
-    + sharp(): NotePitch
-    + frequency(): double
+    -pitchClass: PitchClass
+    -octave: int
+    -frequency: double
+    +flat(): NotePitch
+    +sharp(): NotePitch
+    +frequency(): double
 }
 
 interface Note {
-    + {abstract} getFrequency(): double
-    + {abstract} getDuration(tempo: int): int
+    +getFrequency(): double
+    +getDuration(tempo: int): int
 }
 
 interface AbstractNoteFactory {
-    + {abstract} createRest(value: NoteValue): Note
-    + {abstract} createNote(pitch: NotePitch, value: NoteValue): Note
-    + {abstract} createDottedNote(note: Note): Note
-    + {abstract} createFermataOn(note: Note): Note
-    + {abstract} createTiedNotes(notes: Note[]): Note
-    + {abstract} createTiedNotes(notes: List<Note>): Note
+    +createRest(value: NoteValue): Note
+    +createNote(pitch: NotePitch, value: NoteValue): Note
+    +createDottedNote(note: Note): Note
+    +createTiedNotes(notes: List<Note>): Note
 }
 
-NotePitch o-- PitchClass
-AbstractNoteFactory --> Note : << creates >>
-
-' ------- '
-' Parsing '
-' ------- '
-
+' ===== PARSING =====
 class MusicXMLSaxParser {
-    + MusicXMLSaxParser(noteFactory: AbstractNoteFactory)
-    + getTempo(): int
-    + getParts(): Map<String,List<Note>>
-    + getNotes(partId: String): List<Note>
+    -noteFactory: AbstractNoteFactory
+    +getTempo(): int
+    +getParts(): Map<String, List<Note>>
+    +getNotes(partId: String): List<Note>
 }
 
-MusicXMLSaxParser --> AbstractNoteFactory : << uses >>
-
-' --------------- '
-' Sound synthesis '
-' --------------- '
-
+' ===== SYNTH =====
 interface NoteSynthesizer {
-    + {static} SAMPLE_RATE: int
-    + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
+    +synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
 interface MusicSynthesizer {
-    + {abstract} synthesize(): void
-    + {abstract} getSamples(): double[]
-    + {abstract} getAudioData(): byte[]
-    + {abstract} play(): void
-    + {abstract} save(filename: String): void
+    +synthesize(): void
+    +getSamples(): double[]
+    +getAudioData(): byte[]
+    +play(): void
+    +save(filename: String): void
 }
 
-class SimpleMusicSynthesizer implements MusicSynthesizer {
-    - {static} DEFAULT_VOLUME: double
-    - notes: Iterable<Note>
-    - synthesizer: NoteSynthesizer
-    - tempo: int
-    - samples: double[]
-
-    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer)
-    + synthesize(): void
-    + getSamples(): double[]
+class SimpleMusicSynthesizer {
+    -DEFAULT_VOLUME: double
+    -notes: Iterable<Note>
+    -synthesizer: NoteSynthesizer
+    -tempo: int
+    -samples: double[]
+    +synthesize(): void
+    +getSamples(): double[]
 }
 
-SimpleMusicSynthesizer o-- "*" Note
-SimpleMusicSynthesizer o-- "1" NoteSynthesizer
+class SoundSynthesizer {
+    -synthesize(Note note, int tempo, double volume): double
+}
 
-' ------------ '
-' Main classes '
-' ------------ '
+class Rest {
+    - value:NoteValue
+    -Rest(NoteValue value)
+}
+
+class MusicNote {
+    - pitch : NotePitch 
+    - value : NoteValue 
+    -MusicNote(NotePitch pitch, NoteValue value)
+}
+
+class BasicNoteFactory {
+    -createRest(NoteValue value) : note
+} 
 
 class Example {
-    - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
+    -noteFactory: AbstractNoteFactory
+    -noteSynthesizer: NoteSynthesizer
+    +main(args: String[]): void
 }
 
 class LenSymphony {
-    - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
+    -noteFactory: AbstractNoteFactory
+    -noteSynthesizer: NoteSynthesizer
+    +main(args: String[]): void
 }
 
-Example --> AbstractNoteFactory : << uses >>
-Example --> MusicXMLSaxParser : << uses >>
-Example --> NoteSynthesizer : << uses >>
-LenSymphony --> AbstractNoteFactory : << uses >>
-LenSymphony --> MusicXMLSaxParser : << uses >>
-LenSymphony --> NoteSynthesizer : << uses >>
+NotePitch --> PitchClass
+AbstractNoteFactory --> Note : creates
+MusicXMLSaxParser ..> AbstractNoteFactory : uses
+BasicNoteFactory ..> AbstractNoteFactory : uses
+SimpleMusicSynthesizer --> NoteSynthesizer : uses
+SoundSynthesizer --> NoteSynthesizer : uses
+SimpleMusicSynthesizer --> Note : uses
+Rest --> Note : uses
+MusicNote --> Note : uses
+SimpleMusicSynthesizer ..|> MusicSynthesizer
+Example ..> MusicXMLSaxParser : uses
+LenSymphony ..> MusicXMLSaxParser : uses
 ```
 
 ## Feature list
