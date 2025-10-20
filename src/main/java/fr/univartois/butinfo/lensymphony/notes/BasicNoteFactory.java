@@ -29,7 +29,7 @@ import java.util.List;
  * This factory creates instances of music notes and rests.
  * Other types of notes return null as they are not yet implemented.
  *
- * @author Your Name
+ * @author Baptiste Dewaele
  *
  * @version 0.1.0
  */

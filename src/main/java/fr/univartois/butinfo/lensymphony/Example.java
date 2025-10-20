@@ -56,7 +56,7 @@ public final class Example {
      * The note synthesizer used to synthesize notes.
      * TODO: You have to set it with your own implementation.
      */
-    private static NoteSynthesizer noteSynthesizer = new SoundSynthesizer();
+    private static NoteSynthesizer noteSynthesizer = SoundSynthesizer.getInstance();
 
     /**
      * Disables instantiation.
