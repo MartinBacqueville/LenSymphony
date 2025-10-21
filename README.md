@@ -159,6 +159,8 @@ MusicNote --> Note : uses
 SimpleMusicSynthesizer ..|> MusicSynthesizer
 Example ..> MusicXMLSaxParser : uses
 LenSymphony ..> MusicXMLSaxParser : uses
+Staff --> Note : uses
+Staff --> Instrument : uses
 ```
 
 ## Feature list
