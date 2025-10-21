@@ -25,6 +25,7 @@ package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
