@@ -106,6 +106,13 @@ class Rest {
     -Rest(NoteValue value)
 }
 
+class DottedNote implements Note {
+    - final Note decoratedNote
+    + DottedNote(Note note)
+    + double getFrequency()
+    + int getDuration(int tempo)
+    }
+
 class MusicNote {
     - pitch : NotePitch 
     - value : NoteValue 
@@ -128,6 +135,7 @@ class LenSymphony {
     +main(args: String[]): void
 }
 
+DottedNote --> Note : «decorates»
 NotePitch --> PitchClass
 AbstractNoteFactory --> Note : creates
 MusicXMLSaxParser ..> AbstractNoteFactory : uses
