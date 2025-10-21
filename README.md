@@ -207,6 +207,7 @@ Staff --> Instrument : uses
 Piece --> Staff : uses
 LenSymphony --> Piece : uses
 LenSymphony --> SimpleMusicSynthesizer : uses
+LenSymphony --> SoundSynthesizer : uses
 ```
 
 ## Feature list
