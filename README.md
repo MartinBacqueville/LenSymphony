@@ -221,18 +221,18 @@ LenSymphony --> SoundSynthesizer : uses
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele  |
-| Representation of a note/silence value                 |                             |Baptiste Dewaele  |
+| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele           |
+| Representation of a note/silence value                 |                             |Baptiste Dewaele           |
 | Representation of a musical note                       |                             |Martin Bacqueville|
 | Representation of a silence                            |                             |Martin Bacqueville|
-| Representation of a point on a note                    |                             |Baptiste Dewaele  |
-| Representation of a tie between notes                  |                             |Jean-Baptiste Hie |
-| Representation of a staff                              |                             |Martin Bacqueville|
-| Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
+| Representation of a point on a note                    |                             |Baptiste Dewaele           |
+| Representation of a tie between notes                  |                             |Jean-Baptiste Hie           |
+| Representation of a staff                              |                             |Martin Bacqueville           |
+| Traversal of notes/silences in a staff                 |                             |Jean-Baptiste Hie           |
+| Representation of a musical piece                      |                             |Léo Morel           |
 | Creation of musical elements (notes, silences)         |                             |           |
 | Generation of the "pure" sound for a note              |                             |Léo Morel  |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Addition of harmonics to the sound of a note           |                             |Martin Bacqueville & Léo Morel           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
@@ -242,7 +242,7 @@ LenSymphony --> SoundSynthesizer : uses
 | Synthesis of the triangle sound                        |                             |           |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Definition of virtual instruments                      |                             |Martin Bacqueville & Léo Morel           |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
