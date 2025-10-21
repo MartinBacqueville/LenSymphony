@@ -90,7 +90,7 @@ public class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createDottedNote(Note note) {
-        return null;
+        return new DottedNote(note);
     }
     
     /**
@@ -116,6 +116,6 @@ public class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createTiedNotes(List<Note> notes) {
-        return null;
+        return new TiedNote(notes);
     }
 }
