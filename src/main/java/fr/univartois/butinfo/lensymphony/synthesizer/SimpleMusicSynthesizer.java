@@ -90,7 +90,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
     @Override
     public void synthesize() {
         for (Staff staff : piece) {
-        	NoteSynthesizer synth = Instrument.SYNTHETIC.getSynthesizer();
+        	NoteSynthesizer synth = staff.getInstrument().getSynthesizer();
             for (Note note : staff) {
                 double[] noteSamples = synth.synthesize(note, piece.getTempo(), DEFAULT_VOLUME);
 

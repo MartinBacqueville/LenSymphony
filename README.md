@@ -44,6 +44,10 @@ enum PitchClass {
     +fromName(name: String): PitchClass
 }
 
+enum Instrument {
+    SYNTHETIC
+}
+
 ' ===== CORE CLASSES =====
 class NotePitch {
     -pitchClass: PitchClass
@@ -93,6 +97,7 @@ class SimpleMusicSynthesizer {
     -synthesizer: NoteSynthesizer
     -tempo: int
     -samples: double[]
+    -Piece piece;
     +synthesize(): void
     +getSamples(): double[]
 }
@@ -106,15 +111,45 @@ class Rest {
     -Rest(NoteValue value)
 }
 
+class DottedNote implements Note {
+    - final Note decoratedNote
+    + DottedNote(Note note)
+    + double getFrequency()
+    + int getDuration(int tempo)
+    }
+
 class MusicNote {
     - pitch : NotePitch 
     - value : NoteValue 
     -MusicNote(NotePitch pitch, NoteValue value)
 }
 
+class Staff {
+    - notes : List<Notes>
+    - instrument : Instrument
+    + iterator() : Iterator<Note>
+    + getInstrument() : Instrument
+}
+
+class Piece{
+    -tempo : int
+    -staff : List<Staff>
+    +Piece(int tempo)
+    +getTempo : int 
+    +addStaff(Staff staff)
+    +iterator() : Iterator<Staff>
+}
+
 class BasicNoteFactory {
     -createRest(NoteValue value) : note
 } 
+
+class TiedNote {
+    -tied: List<Note>
+    -TiedNote(List<Note> notes)
+    +addNote(Note note): void 
+    +getDuration(int tempo): int
+}
 
 class Example {
     -noteFactory: AbstractNoteFactory
@@ -128,6 +163,8 @@ class LenSymphony {
     +main(args: String[]): void
 }
 
+
+DottedNote --> Note : «decorates»
 NotePitch --> PitchClass
 AbstractNoteFactory --> Note : creates
 MusicXMLSaxParser ..> AbstractNoteFactory : uses
@@ -136,10 +173,16 @@ SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
 Rest --> Note : uses
+TiedNote --> Note : uses
 MusicNote --> Note : uses
 SimpleMusicSynthesizer ..|> MusicSynthesizer
 Example ..> MusicXMLSaxParser : uses
 LenSymphony ..> MusicXMLSaxParser : uses
+Staff --> Note : uses
+Staff --> Instrument : uses
+Piece --> Staff : uses
+LenSymphony --> Piece : uses
+LenSymphony --> SimpleMusicSynthesizer : uses
 ```
 
 ## Feature list

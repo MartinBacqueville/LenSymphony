@@ -24,11 +24,11 @@ public enum Instrument {
      */
     SYNTHETIC(SoundSynthesizer.getInstance()),
     
-    COMPLEX(new ComplexNoteSynthesizerDecorator(15));
+    COMPLEX(new ComplexNoteSynthesizerDecorator(SoundSynthesizer.getInstance(),15));
     /**
      * The synthetiser
      */
-    NoteSynthesizer synth;
+    private NoteSynthesizer synth;
     /**
      * Creates a new instance of Instrument
      * @param synth The synthetizer

@@ -16,16 +16,14 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
  * @version 0.1.0
  */
 public abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
-    /**
-     * The number of harmonics
-     */
-    protected int harmonics;
+    protected NoteSynthesizer decoratedSynthesizer;
     /**
      * Creates a new instance of NotSynthesizerDecorator
      * @param harmonics The number of harmonics
      */
-    protected NoteSynthesizerDecorator(int harmonics) {
-        this.harmonics = harmonics;
+    protected NoteSynthesizerDecorator(NoteSynthesizer decoratedSynthesizer) {
+		this.decoratedSynthesizer = decoratedSynthesizer;
+    	
     }
     
 }
