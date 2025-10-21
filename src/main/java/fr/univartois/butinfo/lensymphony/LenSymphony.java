@@ -119,7 +119,7 @@ public final class LenSymphony {
             piece.addStaff(staff);
 
             // Crée le synthétiseur pour cette partition
-            MusicSynthesizer synth = new SimpleMusicSynthesizer(piece);
+            MusicSynthesizer synth = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer,piece);
 
             synthList.add(synth);
         }

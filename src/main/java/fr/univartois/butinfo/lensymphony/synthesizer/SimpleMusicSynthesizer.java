@@ -77,9 +77,12 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      * 
      * 
      */
-    public SimpleMusicSynthesizer(Piece piece) {
-        this.piece = piece;
+    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthesizer,Piece piece) {
+        this.tempo = tempo;
+        this.notes = notes;
+        this.synthesizer = synthesizer;
         this.samples = new double[0];
+        this.piece=piece;
     }
 
     /*
