@@ -24,6 +24,7 @@
 package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
+import java.util.Map;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
@@ -32,8 +33,10 @@ import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.Instrument;
+import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.Piece;
 import fr.univartois.butinfo.lensymphony.notes.Staff;
+import fr.univartois.butinfo.lensymphony.synthesizer.MultiVoiceSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
@@ -78,26 +81,43 @@ public final class LenSymphony {
      * @throws Exception If any error occurs.
      */
     public static void main(String[] args) throws Exception {
-        // music file to parse
-        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-1.xml"); 
+        // Fichier MusicXML à parser
+        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-2.xml"); 
 
-        // Creating the SAX parser
+        // Création du SAX parser
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
 
-        // Parsing the MusicXML file
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(musicFile, handler);
 
-        // Creating a musical score from the parsed data
-        Piece piece = new Piece(handler.getTempo());
-        Staff staff = new Staff(handler.getNotes(), Instrument.SYNTHETIC);
-        piece.addStaff(staff);
+        Map<String, java.util.List<Note>> parts = handler.getParts();
 
-        // Synthesizing and playing the music
-        MusicSynthesizer musicSynthesizer = new SimpleMusicSynthesizer(piece);
-        musicSynthesizer.synthesize();
-        musicSynthesizer.play();
+        java.util.List<MusicSynthesizer> synthList = new java.util.ArrayList<>();
+
+        for (Map.Entry<String, java.util.List<Note>> entry : parts.entrySet()) {
+            String partName = entry.getKey();
+            java.util.List<Note> notes = entry.getValue();
+
+            // Crée un Staff pour cette partie
+            Staff staff = new Staff(notes, Instrument.SYNTHETIC);
+
+            // Crée une Piece pour cette partie
+            Piece piece = new Piece(handler.getTempo());
+            piece.addStaff(staff);
+
+            // Crée le synthétiseur pour cette partition
+			MusicSynthesizer synth = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer);
+
+            synthList.add(synth);
+        }
+
+        // Crée le synthétiseur multi-voix
+        MultiVoiceSynthesizer multiSynth = new MultiVoiceSynthesizer(synthList);
+
+        // Synthèse et lecture
+        multiSynth.synthesize();
+        multiSynth.play();
     }
 
 }
