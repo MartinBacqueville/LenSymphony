@@ -44,6 +44,10 @@ enum PitchClass {
     +fromName(name: String): PitchClass
 }
 
+enum Instrument {
+    SYNTHETIC
+}
+
 ' ===== CORE CLASSES =====
 class NotePitch {
     -pitchClass: PitchClass
@@ -117,6 +121,13 @@ class MusicNote {
     - pitch : NotePitch 
     - value : NoteValue 
     -MusicNote(NotePitch pitch, NoteValue value)
+}
+
+class Staff {
+    - notes : List<Notes>
+    - instrument : Instrument
+    + iterator() : Iterator<Note>
+    + getInstrument() : Instrument
 }
 
 class BasicNoteFactory {
