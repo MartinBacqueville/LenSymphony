@@ -85,6 +85,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
         this.piece=piece;
     }
 
+
     /*
      * (non-Javadoc)
      *
@@ -97,13 +98,13 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
             for (Note note : staff) {
                 double[] noteSamples = synth.synthesize(note, piece.getTempo(), DEFAULT_VOLUME);
 
-                // Append the note samples to the overall audio stream
-                int prevLength = samples.length;
-                samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
-                System.arraycopy(noteSamples, 0, samples, prevLength, noteSamples.length);
-            }
+            // Appending the samples to the overall audio stream.
+            int previousLength = samples.length;
+            samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
+            System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
         }
     }
+
 
     /*
      * (non-Javadoc)
