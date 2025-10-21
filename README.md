@@ -116,6 +116,14 @@ class SimpleMusicSynthesizer {
     +getSamples(): double[]
 }
 
+class FermataOn {
+    -decoratedNote: Note
+    -{static} FERMATA: double = 2.0
+    +FermataOn(note: Note)
+    +getFrequency(): double
+    +getDuration(tempo: int): int
+}
+
 class SoundSynthesizer {
     -synthesize(Note note, int tempo, double volume): double
 }
@@ -178,6 +186,8 @@ class LenSymphony {
 }
 
 
+Note <|.. FermataOn
+FermataOn o--> Note : decorates
 DottedNote --> Note : «decorates»
 NotePitch --> PitchClass
 AbstractNoteFactory --> Note : creates
