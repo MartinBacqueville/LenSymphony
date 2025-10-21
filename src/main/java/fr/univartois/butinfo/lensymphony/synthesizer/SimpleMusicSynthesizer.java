@@ -103,6 +103,7 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
             samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
             System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
         }
+        }
     }
 
 
