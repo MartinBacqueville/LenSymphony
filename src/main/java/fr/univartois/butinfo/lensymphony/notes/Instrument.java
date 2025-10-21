@@ -33,5 +33,11 @@ public enum Instrument {
     Instrument(NoteSynthesizer synth) {
         this.synth = synth;
     }
+    /**
+	 * @return The instrument's synthesizer
+	 */
+    public NoteSynthesizer getSynthesizer() {
+        return synth;
+    }
 }
 
