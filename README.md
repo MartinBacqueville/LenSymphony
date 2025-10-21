@@ -156,6 +156,7 @@ class LenSymphony {
     +main(args: String[]): void
 }
 
+
 DottedNote --> Note : «decorates»
 NotePitch --> PitchClass
 AbstractNoteFactory --> Note : creates
@@ -172,6 +173,8 @@ LenSymphony ..> MusicXMLSaxParser : uses
 Staff --> Note : uses
 Staff --> Instrument : uses
 Piece --> Staff : uses
+LenSymphony ..> Piece : uses
+LenSymphony ..> Staff : uses
 ```
 
 ## Feature list
