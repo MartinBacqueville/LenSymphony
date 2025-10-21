@@ -46,6 +46,20 @@ enum PitchClass {
 
 enum Instrument {
     SYNTHETIC
+    COMPLEX
+    -synth : NoteSynthesizer
+    +Instrument()
+    +getSynthesizer() : NoteSynthesizer
+}
+class NoteSynthesizerDecorator implements NoteSynthesizer {
+    #decoratedSynthesizer : NoteSynthesizer
+    +NoteSynthesizerDecorator()
+}
+
+class ComplexNoteSynthesizerDecorator extends NoteSynthesizerDecorator {
+    #harmonics : int
+    +ComplexNoteSynthesizerDecorator()
+    +synthesize() : double[]
 }
 
 ' ===== CORE CLASSES =====
