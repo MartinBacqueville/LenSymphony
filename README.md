@@ -97,6 +97,7 @@ class SimpleMusicSynthesizer {
     -synthesizer: NoteSynthesizer
     -tempo: int
     -samples: double[]
+    -Piece piece;
     +synthesize(): void
     +getSamples(): double[]
 }
