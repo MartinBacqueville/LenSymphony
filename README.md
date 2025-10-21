@@ -173,8 +173,8 @@ LenSymphony ..> MusicXMLSaxParser : uses
 Staff --> Note : uses
 Staff --> Instrument : uses
 Piece --> Staff : uses
-LenSymphony ..> Piece : uses
-LenSymphony ..> Staff : uses
+LenSymphony --> Piece : uses
+LenSymphony --> SimpleMusicSynthesizer : uses
 ```
 
 ## Feature list
