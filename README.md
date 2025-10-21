@@ -171,6 +171,7 @@ Example ..> MusicXMLSaxParser : uses
 LenSymphony ..> MusicXMLSaxParser : uses
 Staff --> Note : uses
 Staff --> Instrument : uses
+Piece --> Staff : uses
 ```
 
 ## Feature list
