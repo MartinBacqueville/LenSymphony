@@ -144,6 +144,13 @@ class BasicNoteFactory {
     -createRest(NoteValue value) : note
 } 
 
+class TiedNote {
+    -tied: List<Note>
+    -TiedNote(List<Note> notes)
+    +addNote(Note note): void 
+    +getDuration(int tempo): int
+}
+
 class Example {
     -noteFactory: AbstractNoteFactory
     -noteSynthesizer: NoteSynthesizer
@@ -166,6 +173,7 @@ SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
 Rest --> Note : uses
+TiedNote --> Note : uses
 MusicNote --> Note : uses
 SimpleMusicSynthesizer ..|> MusicSynthesizer
 Example ..> MusicXMLSaxParser : uses
