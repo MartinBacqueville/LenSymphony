@@ -189,13 +189,13 @@ LenSymphony --> SimpleMusicSynthesizer : uses
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |           |
-| Representation of a note/silence value                 |                             |           |
+| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele  |
+| Representation of a note/silence value                 |                             |Baptiste Dewaele  |
 | Representation of a musical note                       |                             |Martin Bacqueville|
 | Representation of a silence                            |                             |Martin Bacqueville|
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
+| Representation of a point on a note                    |                             |Baptiste Dewaele  |
+| Representation of a tie between notes                  |                             |Jean-Baptiste Hie |
+| Representation of a staff                              |                             |Martin Bacqueville|
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
 | Creation of musical elements (notes, silences)         |                             |           |
