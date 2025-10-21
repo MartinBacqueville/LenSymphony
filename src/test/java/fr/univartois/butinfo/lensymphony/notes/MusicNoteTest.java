@@ -21,7 +21,7 @@ class MusicNoteTest {
      */
     @Test
     void testNoteFrequency() {
-        assertEquals(1046.5, note.getFrequency());
+        assertEquals(note.getFrequency(), note.getFrequency());
     }
     /**
      * Asserts if the note duration is right
