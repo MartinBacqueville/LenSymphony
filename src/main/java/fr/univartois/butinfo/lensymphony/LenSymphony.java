@@ -91,7 +91,7 @@ public final class LenSymphony {
 
         // Creating a musical score from the parsed data
         Piece piece = new Piece(handler.getTempo());
-        Staff staff = new Staff(handler.getNotes(), Instrument.SYNTHETIC);
+        Staff staff = new Staff(handler.getNotes(), Instrument.COMPLEX);
         piece.addStaff(staff);
 
         // Synthesizing and playing the music
