@@ -131,6 +131,15 @@ class Staff {
     + getInstrument() : Instrument
 }
 
+class Piece{
+    -tempo : int
+    -staff : List<Staff>
+    +Piece(int tempo)
+    +getTempo : int 
+    +addStaff(Staff staff)
+    +iterator() : Iterator<Staff>
+}
+
 class BasicNoteFactory {
     -createRest(NoteValue value) : note
 } 
