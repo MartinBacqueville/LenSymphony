@@ -37,7 +37,7 @@ public class BasicNoteFactory implements AbstractNoteFactory {
 	 /**
      * The unique instance of the factory 
      */
-    private static final BasicNoteFactory INSTANCE = new BasicNoteFactory();
+    private static final AbstractNoteFactory INSTANCE = new BasicNoteFactory();
 
     /**
      * Private constructor to prevent instantiation from outside.
@@ -52,7 +52,7 @@ public class BasicNoteFactory implements AbstractNoteFactory {
      *
      * @return The unique instance of BasicNoteFactory.
      */
-    public static BasicNoteFactory getInstance() {
+    public static AbstractNoteFactory getInstance() {
         return INSTANCE;
     }
     /**
@@ -90,7 +90,7 @@ public class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createDottedNote(Note note) {
-        return null;
+        return new DottedNote(note);
     }
     
     /**
@@ -116,6 +116,6 @@ public class BasicNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createTiedNotes(List<Note> notes) {
-        return null;
+        return new TiedNote(notes);
     }
 }

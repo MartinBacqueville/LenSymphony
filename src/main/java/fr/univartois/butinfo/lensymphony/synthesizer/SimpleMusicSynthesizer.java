@@ -25,6 +25,9 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.Arrays;
 
+import fr.univartois.butinfo.lensymphony.notes.Piece;
+import fr.univartois.butinfo.lensymphony.notes.Staff;
+import fr.univartois.butinfo.lensymphony.notes.Instrument;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
@@ -62,18 +65,20 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      * The synthesized audio samples as a double array.
      */
     private double[] samples;
-
+    
+    /**
+	 * The musical piece to synthesize.
+	 */
+    private Piece piece;
     /**
      * Creates a new MusicSynthesizer.
      *
-     * @param tempo The tempo of the music in beats per minute (BPM).
-     * @param notes The notes to play in the audio stream.
-     * @param synthetizer The note synthesizer used to generate the audio samples.
+     * @param piece The musical piece to synthesize.
+     * 
+     * 
      */
-    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthetizer) {
-        this.tempo = tempo;
-        this.notes = notes;
-        this.synthesizer = synthetizer;
+    public SimpleMusicSynthesizer(Piece piece) {
+        this.piece = piece;
         this.samples = new double[0];
     }
 
@@ -84,14 +89,16 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      */
     @Override
     public void synthesize() {
-        for (Note note : notes) {
-            // Synthesizing the sound samples for this note.
-            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
+        for (Staff staff : piece) {
+        	NoteSynthesizer synth = Instrument.SYNTHETIC.getSynthesizer();
+            for (Note note : staff) {
+                double[] noteSamples = synth.synthesize(note, piece.getTempo(), DEFAULT_VOLUME);
 
-            // Appending the samples to the overall audio stream.
-            int previousLength = samples.length;
-            samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
-            System.arraycopy(noteSamples, 0, samples, previousLength, noteSamples.length);
+                // Append the note samples to the overall audio stream
+                int prevLength = samples.length;
+                samples = Arrays.copyOf(samples, samples.length + noteSamples.length);
+                System.arraycopy(noteSamples, 0, samples, prevLength, noteSamples.length);
+            }
         }
     }
 
