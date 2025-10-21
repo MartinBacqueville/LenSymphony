@@ -90,24 +90,35 @@ public final class LenSymphony {
 
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(musicFile, handler);
+        
+        Map<String, java.util.List<fr.univartois.butinfo.lensymphony.notes.Note>> parts = handler.getParts();
 
-        Map<String, java.util.List<Note>> parts = handler.getParts();
-
+        // Récupération des parties et de leurs notes
         java.util.List<MusicSynthesizer> synthList = new java.util.ArrayList<>();
 
         for (Map.Entry<String, java.util.List<Note>> entry : parts.entrySet()) {
             String partName = entry.getKey();
             java.util.List<Note> notes = entry.getValue();
 
-            // Crée un Staff pour cette partie
-            Staff staff = new Staff(notes, Instrument.SYNTHETIC);
+            // Filtrer les notes nulles
+            java.util.List<Note> cleanNotes = notes.stream()
+                                                   .filter(n -> n != null)
+                                                   .collect(Collectors.toList());
+
+            // Ignorer les parties vides
+            if (cleanNotes.isEmpty()) {
+                continue;
+            }
+
+            // Crée un Staff avec les notes valides
+            Staff staff = new Staff(cleanNotes, Instrument.COMPLEX);
 
             // Crée une Piece pour cette partie
             Piece piece = new Piece(handler.getTempo());
             piece.addStaff(staff);
 
             // Crée le synthétiseur pour cette partition
-			MusicSynthesizer synth = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer);
+            MusicSynthesizer synth = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer,piece);
 
             synthList.add(synth);
         }

@@ -77,11 +77,12 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      * 
      * 
      */
-    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthetizer) {
+    public SimpleMusicSynthesizer(int tempo, Iterable<Note> notes, NoteSynthesizer synthesizer,Piece piece) {
         this.tempo = tempo;
         this.notes = notes;
-        this.synthesizer = synthetizer;
+        this.synthesizer = synthesizer;
         this.samples = new double[0];
+        this.piece=piece;
     }
 
 
@@ -92,9 +93,10 @@ public final class SimpleMusicSynthesizer implements MusicSynthesizer {
      */
     @Override
     public void synthesize() {
-        for (Note note : notes) {
-            // Synthesizing the sound samples for this note.
-            double[] noteSamples = synthesizer.synthesize(note, tempo, DEFAULT_VOLUME);
+        for (Staff staff : piece) {
+        	NoteSynthesizer synth = staff.getInstrument().getSynthesizer();
+            for (Note note : staff) {
+                double[] noteSamples = synth.synthesize(note, piece.getTempo(), DEFAULT_VOLUME);
 
             // Appending the samples to the overall audio stream.
             int previousLength = samples.length;

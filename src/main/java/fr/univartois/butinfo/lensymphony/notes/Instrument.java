@@ -7,6 +7,7 @@
 
 package fr.univartois.butinfo.lensymphony.notes;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.ComplexNoteSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
 
@@ -21,11 +22,13 @@ public enum Instrument {
     /**
      * An instrument that represents a synthetic sound
      */
-    SYNTHETIC(SoundSynthesizer.getInstance());
+    SYNTHETIC(SoundSynthesizer.getInstance()),
+    
+    COMPLEX(new ComplexNoteSynthesizerDecorator(SoundSynthesizer.getInstance(),15));
     /**
      * The synthetiser
      */
-    NoteSynthesizer synth;
+    private NoteSynthesizer synth;
     /**
      * Creates a new instance of Instrument
      * @param synth The synthetizer
