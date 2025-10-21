@@ -185,7 +185,14 @@ class LenSymphony {
     +main(args: String[]): void
 }
 
+class MultiVoiceSynthesizer {
+    -synthesizers: List<MusicSynthesizer>
+    +MultiVoiceSynthesizer(synthesizers: List<MusicSynthesizer>)
+    +synthesize(): void
+    +getSamples(): double[]
+}
 
+MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
 FermataOn o--> Note : decorates
 DottedNote --> Note : «decorates»
