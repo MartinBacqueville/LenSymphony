@@ -28,7 +28,7 @@ class VibratoSynthesizerTest {
     @Test
     void testSynthesizeDelegatesToBaseSynth() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 2.0});
-        VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 5.0, 44100.0);
+        VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 5.0);
 
         vib.synthesize(null, 120, 1.0);
 
@@ -38,7 +38,7 @@ class VibratoSynthesizerTest {
     @Test
     void testVibratoAddsVariation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0});
-        VibratoSynthesizer vib = new VibratoSynthesizer(base, 1.0, 1.0, 1.0);
+        VibratoSynthesizer vib = new VibratoSynthesizer(base, 1.0, 1.0);
 
         double[] result = vib.synthesize(null, 100, 1.0);
 
@@ -51,7 +51,7 @@ class VibratoSynthesizerTest {
     @Test
     void testDepthAndSpeedAffectOutput() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 1.0, 1.0});
-        VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 2.0, 10.0);
+        VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 2.0);
 
         double[] result = vib.synthesize(null, 100, 1.0);
 

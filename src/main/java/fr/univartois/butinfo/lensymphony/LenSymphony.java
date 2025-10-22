@@ -112,7 +112,7 @@ public final class LenSymphony {
             }
 
             // Crée un Staff avec les notes valides
-            Staff staff = new Staff(cleanNotes, Instrument.GUITAR);
+            Staff staff = new Staff(cleanNotes, Instrument.FLUTE);
 
             // Crée une Piece pour cette partie
             Piece piece = new Piece(handler.getTempo());

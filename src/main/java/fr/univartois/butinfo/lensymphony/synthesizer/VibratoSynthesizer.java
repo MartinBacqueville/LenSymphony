@@ -20,10 +20,6 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
      */
     private final double speed;
 
-    /**
-     * Fréquence d’échantillonnage (en Hz).
-     */
-    private final double sampleRate;
 
     /**
      * Construit un synthétiseur décoré ajoutant un effet de vibrato.
@@ -33,11 +29,10 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
      * @param speed Vitesse du vibrato (Hz).
      * @param sampleRate Fréquence d’échantillonnage.
      */
-    public VibratoSynthesizer(NoteSynthesizer decoratedSynthesizer,double depth, double speed, double sampleRate) {
+    public VibratoSynthesizer(NoteSynthesizer decoratedSynthesizer,double depth, double speed) {
         super(decoratedSynthesizer);
         this.depth = depth;
         this.speed = speed;
-        this.sampleRate = sampleRate;
     }
     
 	/**
@@ -55,7 +50,7 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
         double[] result = new double[samples.length];
 
         for (int i = 0; i < samples.length; i++) {
-            double t = i / sampleRate;
+            double t = i / (double) SAMPLE_RATE;
             double vibrato = depth * Math.sin(2 * Math.PI * speed * t);
             result[i] = samples[i] + vibrato;
         }
