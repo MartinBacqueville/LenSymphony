@@ -1,76 +1,63 @@
 package fr.univartois.butinfo.lensymphony.synthetizer;
 
-import org.junit.jupiter.api.Test;
-
-import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
+
+import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class VibratoSynthesizerTest {
 
-	/**
-	 * A fake MusicSynthesizer for testing purposes.
-	 */
-    static class FakeSynth implements MusicSynthesizer {
+    static class FakeNoteSynth implements NoteSynthesizer {
         private final double[] samples;
         boolean called = false;
 
-        FakeSynth(double[] samples) {
+        FakeNoteSynth(double[] samples) {
             this.samples = samples;
         }
 
         @Override
-        public void synthesize() {
+        public double[] synthesize(Note note, int tempo, double volume) {
             called = true;
-        }
-
-        @Override
-        public double[] getSamples() {
             return samples;
         }
     }
 
-	/**
-	 * Test that VibratoSynthesizer correctly delegates synthesis to the base
-	 * synthesizer.
-	 */
     @Test
     void testSynthesizeDelegatesToBaseSynth() {
-        FakeSynth base = new FakeSynth(new double[]{1.0, 2.0});
+        FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 2.0});
         VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 5.0, 44100.0);
 
-        vib.synthesize();
+        vib.synthesize(null, 120, 1.0);
 
         assertTrue(base.called);
     }
 
-	/**
-	 * Test that VibratoSynthesizer adds vibrato effect to the samples.
-	 */
     @Test
-    void testVibratoAddsSineVariation() {
-        double[] baseSamples = {0.0, 0.0, 0.0};
-        FakeSynth base = new FakeSynth(baseSamples);
+    void testVibratoAddsVariation() {
+        FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0});
         VibratoSynthesizer vib = new VibratoSynthesizer(base, 1.0, 1.0, 1.0);
 
-        double[] result = vib.getSamples();
+        double[] result = vib.synthesize(null, 100, 1.0);
 
-        assertEquals(0.0, result[0], 1e-9); // sin(0)
-        assertEquals(Math.sin(2 * Math.PI * 1 * (1 / 1.0)), result[1], 1e-9);
-        assertEquals(Math.sin(2 * Math.PI * 1 * (2 / 1.0)), result[2], 1e-9);
+        // Vérifie que le vibrato est bien ajouté
+        assertEquals(0.0, result[0], 1e-9);
+        assertEquals(Math.sin(2 * Math.PI * 1 * 1.0), result[1], 1e-9);
+        assertEquals(Math.sin(2 * Math.PI * 1 * 2.0), result[2], 1e-9);
     }
-    /**
-     * Test that VibratoSynthesizer respects depth and speed parameters.
-     */
+
     @Test
-    void testDepthAndSpeedAffectResult() {
-        FakeSynth base = new FakeSynth(new double[]{1.0, 1.0, 1.0});
+    void testDepthAndSpeedAffectOutput() {
+        FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 1.0, 1.0});
         VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 2.0, 10.0);
 
-        double[] result = vib.getSamples();
+        double[] result = vib.synthesize(null, 100, 1.0);
 
-        assertTrue(result[0] >= 0.5 && result[0] <= 1.5);
-        assertTrue(result[1] >= 0.5 && result[1] <= 1.5);
+        // Doit osciller autour de 1.0
+        for (double r : result) {
+            assertTrue(r >= 0.5 && r <= 1.5);
+        }
     }
 }

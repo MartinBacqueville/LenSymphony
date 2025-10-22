@@ -1,50 +1,57 @@
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
-public class VibratoSynthesizer implements MusicSynthesizer {
+import fr.univartois.butinfo.lensymphony.notes.Note;
 
-	/**
-	 * The base synthesizer to which vibrato effect will be applied.
-	 */
-    private final MusicSynthesizer baseSynth;
-	
+/**
+ * Applique un effet de vibrato à un synthétiseur de notes.
+ *
+ * Le vibrato est une modulation périodique de la hauteur (fréquence),
+ * ici simulée en ajoutant une variation sinusoïdale à chaque échantillon.
+ */
+public class VibratoSynthesizer extends NoteSynthesizerDecorator {
+
     /**
-	 * The depth of the vibrato effect.
-	 */
-    private final double depth; 
-    
-    /**
-     * The speed of the vibrato effect.
+     * Profondeur du vibrato (amplitude de la variation).
      */
-    private final double speed; 
-	
-    /**
-	 * The sample rate of the audio.
-	 */
-    private final double sampleRate; 
+    private final double depth;
 
-    public VibratoSynthesizer(MusicSynthesizer baseSynth, double depth, double speed, double sampleRate) {
-        this.baseSynth = baseSynth;
+    /**
+     * Vitesse du vibrato en Hertz.
+     */
+    private final double speed;
+
+    /**
+     * Fréquence d’échantillonnage (en Hz).
+     */
+    private final double sampleRate;
+
+    /**
+     * Construit un synthétiseur décoré ajoutant un effet de vibrato.
+     *
+     * @param decoratedSynthesizer Le synthétiseur de base à décorer.
+     * @param depth Profondeur du vibrato.
+     * @param speed Vitesse du vibrato (Hz).
+     * @param sampleRate Fréquence d’échantillonnage.
+     */
+    public VibratoSynthesizer(NoteSynthesizer decoratedSynthesizer,double depth, double speed, double sampleRate) {
+        super(decoratedSynthesizer);
         this.depth = depth;
         this.speed = speed;
         this.sampleRate = sampleRate;
     }
-
-    /**
-     * Synthesize the audio samples with vibrato effect.
-     */
-    @Override
-    public void synthesize() {
-        baseSynth.synthesize();
-    }
     
 	/**
-	 * Get the synthesized audio samples with vibrato effect.
+	 * Synthétise une note avec un effet de vibrato.
 	 *
-	 * @return The audio samples as a double array.
+	 * @param note   La note à synthétiser.
+	 * @param tempo  Le tempo en BPM.
+	 * @param volume Le volume de la note (0.0 à 1.0).
+	 * @return Un tableau d’échantillons audio représentant la note synthétisée avec
+	 *         vibrato.
 	 */
     @Override
-    public double[] getSamples() {
-        double[] samples = baseSynth.getSamples();
+    public double[] synthesize(Note note, int tempo, double volume) {
+        double[] samples = decoratedSynthesizer.synthesize(note, tempo, volume);
         double[] result = new double[samples.length];
 
         for (int i = 0; i < samples.length; i++) {
