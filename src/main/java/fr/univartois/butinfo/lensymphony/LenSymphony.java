@@ -141,7 +141,6 @@ public final class LenSymphony {
             );
 
             synthList.add(synth);
-            System.out.println("Partie " + partId + " jouée par " + instrument);
         }
 
         MultiVoiceSynthesizer multiSynth = new MultiVoiceSynthesizer(synthList);
