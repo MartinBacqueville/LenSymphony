@@ -34,13 +34,13 @@ public class NoiseSynthesizerDecorator extends NoteSynthesizerDecorator {
 	    }
 	 
 	 /**
-	  * Synthétise une note et ajoute du bruit blanc à chaque échantillon.
+	  * Synthetises a note with added noise
 	  */
 	@Override
 	public double[] synthesize(Note note, int tempo, double volume) {
-        double[] baseSound = decoratedSynthesizer.synthesize(note, tempo, volume);
+        double[] baseSound = super.synthesize(note, tempo, volume);
         for (int i = 0; i < baseSound.length; i++) {
-            double noise = (random.nextDouble() * 2 - 1) * noiseLevel; // Génère un bruit aléatoire entre -noiseLevel et +noiseLevel
+            double noise = random.nextDouble(-noiseLevel,noiseLevel); 
             baseSound[i] += noise;
         }
         return baseSound;
