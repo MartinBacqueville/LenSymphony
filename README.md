@@ -191,6 +191,12 @@ class MultiVoiceSynthesizer {
     +synthesize(): void
     +getSamples(): double[]
 }
+class NoiseSynthesizerDecorator extends NoteSynthesizerDecorator{
+    -noiseLevel : double
+    -random : Random
+    +NoiseSynthesizerDecorator()
+    +synthesize() : double[]
+}
 
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
