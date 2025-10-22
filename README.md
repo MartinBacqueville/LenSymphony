@@ -231,7 +231,7 @@ SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
 VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
-VibratoAlien;Synthesizer --> NoiseSynthesizerDecorator : uses
+VibratoAlienSynthesizer --> NoiseSynthesizerDecorator : uses
 HarmonicsSynthesizerDecorator --> NoiseSynthesizerDecorator : uses
 Rest --> Note : uses
 TiedNote --> Note : uses
