@@ -64,7 +64,7 @@ public class ADSR extends NoteSynthesizerDecorator {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] sound = decoratedSynthesizer.synthesize(note, tempo, volume);
+        double[] sound = super.synthesize(note, tempo, volume);
         double duration = note.getDuration(tempo)/1000.0; 
 
         for (int i = 0; i < sound.length; i++) {
