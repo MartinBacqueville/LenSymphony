@@ -7,6 +7,7 @@
 
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
+import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
  * Le type NoteSynthesizerDecorator
@@ -24,6 +25,11 @@ public abstract class NoteSynthesizerDecorator implements NoteSynthesizer {
     protected NoteSynthesizerDecorator(NoteSynthesizer decoratedSynthesizer) {
 		this.decoratedSynthesizer = decoratedSynthesizer;
     	
+    }
+    
+    @Override
+    public double[] synthesize(Note note, int tempo, double volume) {
+        return decoratedSynthesizer.synthesize(note, tempo, volume);
     }
     
 }

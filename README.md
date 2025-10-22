@@ -46,6 +46,20 @@ enum PitchClass {
 
 enum Instrument {
     SYNTHETIC
+    COMPLEX
+    -synth : NoteSynthesizer
+    +Instrument()
+    +getSynthesizer() : NoteSynthesizer
+}
+class NoteSynthesizerDecorator implements NoteSynthesizer {
+    #decoratedSynthesizer : NoteSynthesizer
+    +NoteSynthesizerDecorator()
+}
+
+class ComplexNoteSynthesizerDecorator extends NoteSynthesizerDecorator {
+    #harmonics : int
+    +ComplexNoteSynthesizerDecorator()
+    +synthesize() : double[]
 }
 
 ' ===== CORE CLASSES =====
@@ -100,6 +114,14 @@ class SimpleMusicSynthesizer {
     -Piece piece;
     +synthesize(): void
     +getSamples(): double[]
+}
+
+class FermataOn {
+    -decoratedNote: Note
+    -{static} FERMATA: double = 2.0
+    +FermataOn(note: Note)
+    +getFrequency(): double
+    +getDuration(tempo: int): int
 }
 
 class SoundSynthesizer {
@@ -163,7 +185,16 @@ class LenSymphony {
     +main(args: String[]): void
 }
 
+class MultiVoiceSynthesizer {
+    -synthesizers: List<MusicSynthesizer>
+    +MultiVoiceSynthesizer(synthesizers: List<MusicSynthesizer>)
+    +synthesize(): void
+    +getSamples(): double[]
+}
 
+MusicSynthesizer <|.. MultiVoiceSynthesizer
+Note <|.. FermataOn
+FermataOn o--> Note : decorates
 DottedNote --> Note : «decorates»
 NotePitch --> PitchClass
 AbstractNoteFactory --> Note : creates
@@ -183,24 +214,25 @@ Staff --> Instrument : uses
 Piece --> Staff : uses
 LenSymphony --> Piece : uses
 LenSymphony --> SimpleMusicSynthesizer : uses
+LenSymphony --> SoundSynthesizer : uses
 ```
 
 ## Feature list
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele  |
-| Representation of a note/silence value                 |                             |Baptiste Dewaele  |
+| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele           |
+| Representation of a note/silence value                 |                             |Baptiste Dewaele           |
 | Representation of a musical note                       |                             |Martin Bacqueville|
 | Representation of a silence                            |                             |Martin Bacqueville|
-| Representation of a point on a note                    |                             |Baptiste Dewaele  |
-| Representation of a tie between notes                  |                             |Jean-Baptiste Hie |
-| Representation of a staff                              |                             |Martin Bacqueville|
-| Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
+| Representation of a point on a note                    |                             |Baptiste Dewaele           |
+| Representation of a tie between notes                  |                             |Jean-Baptiste Hie           |
+| Representation of a staff                              |                             |Martin Bacqueville           |
+| Traversal of notes/silences in a staff                 |                             |Jean-Baptiste Hie           |
+| Representation of a musical piece                      |                             |Léo Morel           |
 | Creation of musical elements (notes, silences)         |                             |           |
 | Generation of the "pure" sound for a note              |                             |Léo Morel  |
-| Addition of harmonics to the sound of a note           |                             |           |
+| Addition of harmonics to the sound of a note           |                             |Martin Bacqueville & Léo Morel           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
@@ -210,7 +242,7 @@ LenSymphony --> SimpleMusicSynthesizer : uses
 | Synthesis of the triangle sound                        |                             |           |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |           |
+| Definition of virtual instruments                      |                             |Martin Bacqueville & Léo Morel           |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
