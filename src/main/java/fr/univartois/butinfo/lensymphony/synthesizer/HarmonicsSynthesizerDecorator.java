@@ -39,7 +39,7 @@ public class HarmonicsSynthesizerDecorator extends NoteSynthesizerDecorator {
      * @param h The value of the current harmonic
      * @param a The amplitude of the harmonic at instant t
      */
-    protected HarmonicsSynthesizerDecorator(NoteSynthesizer decoratedSynthesizer, int harmonics, IntUnaryOperator h, BiFunction<Integer, Double, Double> a) {
+    public HarmonicsSynthesizerDecorator(NoteSynthesizer decoratedSynthesizer, int harmonics, IntUnaryOperator h, BiFunction<Integer, Double, Double> a) {
         super(decoratedSynthesizer);
         this.harmonics = harmonics;
         this.h = h;
@@ -53,14 +53,14 @@ public class HarmonicsSynthesizerDecorator extends NoteSynthesizerDecorator {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] synthetisedSound =decoratedSynthesizer.synthesize(note, tempo, volume);
+        double[] synthetisedSound =super.synthesize(note, tempo, volume);
         int size = (note.getDuration(tempo)*SAMPLE_RATE)/1000;
         for(int i=0; i<size;i++) {
             double t = i /(double) SAMPLE_RATE;
             double s=0;
             double div = (volume/harmonics);
             for(int j=2;j<=harmonics;j++) {
-                s += (Math.sin(2*Math.PI * j * h.applyAsInt(j) * t))*a.apply(j, t);
+                s += (Math.sin(2*Math.PI * h.applyAsInt(j) * note.getFrequency() * t))*a.apply(j, t);
             }
             synthetisedSound[i]=s*div;
         }
