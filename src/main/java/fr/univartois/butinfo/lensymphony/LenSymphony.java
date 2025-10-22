@@ -24,6 +24,8 @@
 package fr.univartois.butinfo.lensymphony;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -82,54 +84,72 @@ public final class LenSymphony {
      * @throws Exception If any error occurs.
      */
     public static void main(String[] args) throws Exception {
-        // Fichier MusicXML à parser
-        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-2.xml"); 
+        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-3.xml"); 
 
-        // Création du SAX parser
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
 
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(musicFile, handler);
-        
-        Map<String, java.util.List<fr.univartois.butinfo.lensymphony.notes.Note>> parts = handler.getParts();
 
-        // Récupération des parties et de leurs notes
-        java.util.List<MusicSynthesizer> synthList = new java.util.ArrayList<>();
+        Map<String, List<Note>> parts = handler.getParts();
 
-        for (Map.Entry<String, java.util.List<Note>> entry : parts.entrySet()) {
-            String partName = entry.getKey();
-            java.util.List<Note> notes = entry.getValue();
+        List<MusicSynthesizer> synthList = new ArrayList<>();
 
-            // Filtrer les notes nulles
-            java.util.List<Note> cleanNotes = notes.stream()
-                                                   .filter(n -> n != null)
-                                                   .collect(Collectors.toList());
+        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
+            String partId = entry.getKey();
+            List<Note> notes = entry.getValue();
 
-            // Ignorer les parties vides
-            if (cleanNotes.isEmpty()) {
-                continue;
+            Instrument instrument;
+            switch (partId) {
+                case "P1": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P2": 
+                    instrument = Instrument.GUITAR; 
+                    break;
+                case "P3": 
+                    instrument = Instrument.FLUTE_ALIEN; 
+                    break;
+                case "P4": 
+                    instrument = Instrument.XYLONPHONE; 
+                    break;
+                case "P5": 
+                    instrument = Instrument.HARP; 
+                    break;
+                case "P6": 
+                    instrument = Instrument.FLUTE; 
+                    break;
+                case "P7": 
+                    instrument = Instrument.VIOLIN; 
+                    break;
+                case "P8": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                default: 
+                    instrument = Instrument.XYLONPHONE; 
+                    break;
             }
 
-            // Crée un Staff avec les notes valides
-            Staff staff = new Staff(cleanNotes, Instrument.FLUTE);
+            Staff staff = new Staff(notes, instrument);
 
-            // Crée une Piece pour cette partie
             Piece piece = new Piece(handler.getTempo());
             piece.addStaff(staff);
 
-            // Crée le synthétiseur pour cette partition
-            MusicSynthesizer synth = new SimpleMusicSynthesizer(piece.getTempo(), staff, noteSynthesizer,piece);
+            MusicSynthesizer synth = new SimpleMusicSynthesizer(
+                piece.getTempo(), staff, noteSynthesizer, piece
+            );
 
             synthList.add(synth);
         }
 
-        // Crée le synthétiseur multi-voix
         MultiVoiceSynthesizer multiSynth = new MultiVoiceSynthesizer(synthList);
 
-        // Synthèse et lecture
         multiSynth.synthesize();
         multiSynth.play();
     }
+
+
+
 
 }

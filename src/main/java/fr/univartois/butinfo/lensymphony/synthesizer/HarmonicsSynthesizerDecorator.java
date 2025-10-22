@@ -9,7 +9,7 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.function.BiFunction;
 import java.util.function.IntUnaryOperator;
-
+import java.math.*;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
@@ -60,7 +60,7 @@ public class HarmonicsSynthesizerDecorator extends NoteSynthesizerDecorator {
             double s=0;
             double div = (volume/harmonics);
             for(int j=2;j<=harmonics;j++) {
-                s += (Math.sin(2*Math.PI * h.applyAsInt(j) * note.getFrequency() * t))*a.apply(j, t);
+                s += (Math.sin(2*Math.PI * h.applyAsInt(j) * note.getFrequency() * t)*a.apply(j, t));
             }
             synthetisedSound[i]=s*div;
         }

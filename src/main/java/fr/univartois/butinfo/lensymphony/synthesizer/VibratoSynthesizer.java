@@ -27,7 +27,7 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
      * @param decoratedSynthesizer Le synthétiseur de base à décorer.
      * @param depth Profondeur du vibrato.
      * @param speed Vitesse du vibrato (Hz).
-     * @param sampleRate Fréquence d’échantillonnage.
+     * 
      */
     public VibratoSynthesizer(NoteSynthesizer decoratedSynthesizer,double depth, double speed) {
         super(decoratedSynthesizer);
@@ -46,7 +46,7 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
 	 */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] samples = decoratedSynthesizer.synthesize(note, tempo, volume);
+        double[] samples = super.synthesize(note, tempo, volume);
         double[] result = new double[samples.length];
 
         for (int i = 0; i < samples.length; i++) {
