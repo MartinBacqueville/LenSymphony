@@ -212,6 +212,13 @@ class VibratorSynthesizer {
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
+class VibratoAlienSynthesizer {
+    -depth : double
+    -speed : Random
+    +VibratoAlienSynthesizer()
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
 FermataOn o--> Note : decorates
@@ -224,6 +231,7 @@ SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
 VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
+VibratoAlien;Synthesizer --> NoiseSynthesizerDecorator : uses
 HarmonicsSynthesizerDecorator --> NoiseSynthesizerDecorator : uses
 Rest --> Note : uses
 TiedNote --> Note : uses
