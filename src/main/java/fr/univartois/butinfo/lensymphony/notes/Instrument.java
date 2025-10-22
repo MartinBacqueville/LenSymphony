@@ -7,9 +7,13 @@
 
 package fr.univartois.butinfo.lensymphony.notes;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.ADSR;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexNoteSynthesizerDecorator;
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizerDecorator;
+import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
 
 /**
  * The Instruments enumeration
@@ -24,7 +28,14 @@ public enum Instrument {
      */
     SYNTHETIC(SoundSynthesizer.getInstance()),
     
-    COMPLEX(new ComplexNoteSynthesizerDecorator(SoundSynthesizer.getInstance(),15));
+    COMPLEX(new ComplexNoteSynthesizerDecorator(SoundSynthesizer.getInstance(),15)),
+	
+    FLUTE(new VibratoSynthesizer (
+    		new NoiseSynthesizerDecorator(
+    				new HarmonicsSynthesizerDecorator(
+    						new ADSR(SoundSynthesizer.getInstance(),0.09, 0., 1., 0.3), 5,n -> 2 * n - 1,(h, t) -> 1.0 / (3 * h - 1)),0.003),0.01,5));
+	
+	
     /**
      * The synthetiser
      */
