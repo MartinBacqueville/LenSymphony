@@ -2,6 +2,13 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+/**
+ * Trombone Synthesizer
+ * 
+ * @author Léo Morel
+ * 
+ * @version 1.0.0
+ */
 public class TromboneSynthesizer implements NoteSynthesizer {
 
     private static final NoteSynthesizer INSTANCE = new TromboneSynthesizer();
@@ -12,11 +19,18 @@ public class TromboneSynthesizer implements NoteSynthesizer {
     private static final double VIBRATO_DEPTH = 0.003; 
 
     private TromboneSynthesizer() {}
-
+    /**
+	 * Returns the single instance of the  TromboneSynthesizer.
+	 *
+	 * @return the singleton instance of  TromboneSynthesizer
+	 */
     public static NoteSynthesizer getInstance() {
         return INSTANCE;
     }
-
+    
+    /**
+	 * Synthesizes a trombone sound based on a certain @param note , @param tempo and @param volume
+	 */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         if (note.getFrequency() == 0) {

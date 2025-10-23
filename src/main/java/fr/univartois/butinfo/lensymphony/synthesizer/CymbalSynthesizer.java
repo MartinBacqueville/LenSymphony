@@ -4,6 +4,13 @@ import java.util.Random;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+/**
+ * Cymbal Synthesizer
+ * 
+ * @author Léo Morel
+ * 
+ * @version 1.0.0
+ */
 public class CymbalSynthesizer implements NoteSynthesizer {
 	
 	private static final  NoteSynthesizer INSTANCE = new CymbalSynthesizer();
@@ -16,10 +23,18 @@ public class CymbalSynthesizer implements NoteSynthesizer {
 	private CymbalSynthesizer() {
     }
 	
+	/**
+     * Returns the single instance of the  SoundSynthesizer.
+     *
+     * @return the singleton instance of  SoundSynthesizer
+     */
 	public static NoteSynthesizer getInstance() {
         return INSTANCE;
     }
 	
+	/**
+	 * Synthesizes a cymbal sound based on a certain @param note , @param tempo and @param volume
+	 */
 	@Override
     public double[] synthesize(Note note, int tempo, double volume) {
         if (note.getFrequency() == 0) {
