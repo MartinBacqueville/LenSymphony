@@ -46,13 +46,10 @@ public class TriangleSynthesizer implements NoteSynthesizer {
                     value += amplitude * Math.sin(4 * Math.PI * frequency * t);
                 }
 
-                samples[sample] = value * volume * 30;
+                samples[sample] = value * volume;
             }
-        } else {
-            for (int sample = 0; sample < numSamples; sample++) {
-                samples[sample] = 0;
-            }
-        }
+        } 
+        
 
         return samples;
     }
