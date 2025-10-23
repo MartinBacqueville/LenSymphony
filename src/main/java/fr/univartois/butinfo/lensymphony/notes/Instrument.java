@@ -14,8 +14,10 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TapDanceSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoAlienSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneSynthesizer;
 
 /**
  * The Instruments enumeration
@@ -37,9 +39,10 @@ public enum Instrument {
     VIOLIN(new ADSR(new HarmonicsSynthesizerDecorator(new VibratoSynthesizer(SoundSynthesizer.getInstance(), 0.01, 5), 8, (j) -> 3*j, (j,t) -> Math.sqrt(j)/5), 0.1, 0.2, 0.7, 0.3)),
     FLUTE(new ADSR(new HarmonicsSynthesizerDecorator(new NoiseSynthesizerDecorator(new VibratoSynthesizer(SoundSynthesizer.getInstance(), 0.01, 5),0.003),5,(j) -> 2 * j - 1,(j, t) -> 1 / Math.pow(3, j - 1)),0.09,0.0,1.0,0.3)),
     FLUTE_ALIEN(new VibratoAlienSynthesizer(new NoiseSynthesizerDecorator(new HarmonicsSynthesizerDecorator(new ADSR(SoundSynthesizer.getInstance(), 0.09, 0., 1., 0.3),5,j -> 2 * j - 1,(j, t) -> 1 / Math.pow(3, j - 1)),0.003),0.01,5)),
-    XYLONPHONE(new ADSR(new HarmonicsSynthesizerDecorator(new VibratoSynthesizer(SoundSynthesizer.getInstance(),0.005,  12),10,(j) -> 2 * j,(j, t) -> Math.exp(-6 * t) / (j)),0.001,0.03,0.0,0.25)),
+    XYLOPHONE(XylophoneSynthesizer.getInstance()),
     HARP(new HarmonicsSynthesizerDecorator(new ADSR(SoundSynthesizer.getInstance(), 0.2, 0.3, 0.8, 0.7),6,i -> i,(i, t) -> Math.exp(-3 * t) / (i + 1))),
-    SNARE_DRUM(SnareDrumSynthesizer.getInstance());
+    SNARE_DRUM(SnareDrumSynthesizer.getInstance()),
+    TAP_DANCE(TapDanceSynthesizer.getInstance());
 
     /**
      * The synthetiser
