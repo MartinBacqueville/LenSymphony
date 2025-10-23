@@ -9,10 +9,12 @@ package fr.univartois.butinfo.lensymphony.notes;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.ADSR;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexNoteSynthesizerDecorator;
+import fr.univartois.butinfo.lensymphony.synthesizer.CymbalSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TubaSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoAlienSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
 
@@ -64,7 +66,13 @@ public enum Instrument {
     
     HARP(new HarmonicsSynthesizerDecorator(
     		new ADSR(SoundSynthesizer.getInstance(),
-    				0.2, 0.3, 0.8, 0.7),6,i -> i,(i, t) -> Math.exp(-3 * t) / (i + 1)));
+    				0.2, 0.3, 0.8, 0.7),6,i -> i,(i, t) -> Math.exp(-3 * t) / (i + 1))),
+    
+    CYMBAL(CymbalSynthesizer.getInstance()),
+    
+    TRONBONNE(TubaSynthesizer.getInstance()),
+    
+	TUBA(TubaSynthesizer.getInstance());
 
     /**
      * The synthetiser
