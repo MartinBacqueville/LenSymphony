@@ -260,6 +260,14 @@ class CymbalSynthesizer {
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
+class TriangleSynthesizer {
+        - static final NoteSynthesizer INSTANCE
+        - TriangleSynthesizer()
+        + static NoteSynthesizer getInstance()
+        + double[] synthesize(Note note, int tempo, double volume)
+    }
+
+TriangleSynthesizer --> Note : uses
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
 FermataOn o--> Note : decorates
