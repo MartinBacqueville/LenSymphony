@@ -220,40 +220,40 @@ class VibratoAlienSynthesizer {
 }
 
 class BassDrumSynthesizer {
-    -F_START : final double
-    -F_END : final double
-    -DECAY : final double
-    -INSTANCE : final NoteSynthesizer
+    -F_START : double
+    -F_END : double
+    -DECAY : double
+    -INSTANCE : NoteSynthesizer
     +getInstance() : NoteSynthesizer
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
 class TubaSynthesizer {
-    -ATTACK : final double
-    -DECAY : final double
-    -VIBRATORATE : final double
-    -VIBRATODEPTH : final NoteSynthesizer
-    -INSTANCE : final NoteSynthesizer
+    -ATTACK : double
+    -DECAY : double
+    -VIBRATORATE : double
+    -VIBRATODEPTH : NoteSynthesizer
+    -INSTANCE : NoteSynthesizer
     -TubaSynthesizer()
     +getInstance() : NoteSynthesizer
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
 class TromboneSynthesizer {
-    -ATTACK : final double
-    -DECAY : final double
-    -VIBRATORATE : final double
-    -VIBRATODEPTH : final NoteSynthesizer
-    -INSTANCE : final NoteSynthesizer
+    -ATTACK : double
+    -DECAY : double
+    -VIBRATORATE : double
+    -VIBRATODEPTH : NoteSynthesizer
+    -INSTANCE : NoteSynthesizer
     -TromboneSynthesizer()
     +getInstance() : NoteSynthesizer
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
 class CymbalSynthesizer {
-    -ATTACK : final double
-    -DECAY : final double
-    -INSTANCE : final NoteSynthesizer
+    -ATTACK : double
+    -DECAY : double
+    -INSTANCE : NoteSynthesizer
     -random : random
     -CymbalSynthesizer()
     +getInstance() : NoteSynthesizer
