@@ -191,6 +191,33 @@ class MultiVoiceSynthesizer {
     +synthesize(): void
     +getSamples(): double[]
 }
+class NoiseSynthesizerDecorator extends NoteSynthesizerDecorator{
+    -noiseLevel : double
+    -random : Random
+    +NoiseSynthesizerDecorator()
+    +synthesize() : double[]
+}
+
+class HarmonicsSynthesizerDecorator{
+    +HarmonicsSynthesizerDecorator(NoteSynthesizer decoratedSynthesizer, int harmonics, IntUnaryOperator h, BiFunction<Integer, Double, Double> a)
+    -harmonics : int
+    -h : IntUnaryOperator
+    -a : BiFunction<Integer, Double, Double>
+}
+
+class VibratorSynthesizer {
+    -depth : double
+    -speed : Random
+    +VibratorSynthesizer()
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class VibratoAlienSynthesizer {
+    -depth : double
+    -speed : Random
+    +VibratoAlienSynthesizer()
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
 
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
@@ -203,6 +230,9 @@ BasicNoteFactory ..> AbstractNoteFactory : uses
 SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
+VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
+VibratoAlienSynthesizer --> NoiseSynthesizerDecorator : uses
+HarmonicsSynthesizerDecorator --> NoiseSynthesizerDecorator : uses
 Rest --> Note : uses
 TiedNote --> Note : uses
 MusicNote --> Note : uses
@@ -230,11 +260,11 @@ LenSymphony --> SoundSynthesizer : uses
 | Representation of a staff                              |                             |Martin Bacqueville           |
 | Traversal of notes/silences in a staff                 |                             |Jean-Baptiste Hie           |
 | Representation of a musical piece                      |                             |Léo Morel           |
-| Creation of musical elements (notes, silences)         |                             |           |
+| Creation of musical elements (notes, silences)         |                             |Jean-Baptiste Hie|
 | Generation of the "pure" sound for a note              |                             |Léo Morel  |
 | Addition of harmonics to the sound of a note           |                             |Martin Bacqueville & Léo Morel           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
-| Application of a vibrato to the sound of a note        |                             |           |
+| Application of an ADSR envelope to the sound of a note |                             |Baptiste Dewaele|
+| Application of a vibrato to the sound of a note        |                             |Jean-Baptiste Hie|
 | Addition of random noise to the sound of a note        |                             |           |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
@@ -242,7 +272,7 @@ LenSymphony --> SoundSynthesizer : uses
 | Synthesis of the triangle sound                        |                             |           |
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
-| Definition of virtual instruments                      |                             |Martin Bacqueville & Léo Morel           |
+| Definition of virtual instruments                      |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
 
