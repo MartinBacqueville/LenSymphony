@@ -219,6 +219,47 @@ class VibratoAlienSynthesizer {
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
+class BassDrumSynthesizer {
+    -F_START : final double
+    -F_END : final double
+    -DECAY : final double
+    -INSTANCE : final NoteSynthesizer
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class TubaSynthesizer {
+    -ATTACK : final double
+    -DECAY : final double
+    -VIBRATORATE : final double
+    -VIBRATODEPTH : final NoteSynthesizer
+    -INSTANCE : final NoteSynthesizer
+    -TubaSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class TromboneSynthesizer {
+    -ATTACK : final double
+    -DECAY : final double
+    -VIBRATORATE : final double
+    -VIBRATODEPTH : final NoteSynthesizer
+    -INSTANCE : final NoteSynthesizer
+    -TromboneSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class CymbalSynthesizer {
+    -ATTACK : final double
+    -DECAY : final double
+    -INSTANCE : final NoteSynthesizer
+    -random : random
+    -CymbalSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
 FermataOn o--> Note : decorates
@@ -229,6 +270,10 @@ MusicXMLSaxParser ..> AbstractNoteFactory : uses
 BasicNoteFactory ..> AbstractNoteFactory : uses
 SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
+CymbalSynthesizer --> NoteSynthesizer : uses
+TromboneSynthesizer --> NoteSynthesizer : uses
+TubaSynthesizer --> NoteSynthesizer : uses
+BassDrumSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
 VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
 VibratoAlienSynthesizer --> NoiseSynthesizerDecorator : uses
@@ -265,13 +310,13 @@ LenSymphony --> SoundSynthesizer : uses
 | Addition of harmonics to the sound of a note           |                             |Martin Bacqueville & Léo Morel           |
 | Application of an ADSR envelope to the sound of a note |                             |Baptiste Dewaele|
 | Application of a vibrato to the sound of a note        |                             |Jean-Baptiste Hie|
-| Addition of random noise to the sound of a note        |                             |           |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
+| Addition of random noise to the sound of a note        |                             |Jean-Baptiste Hie|
+| Synthesis of the bass drum sound                       |                             |Jean-Baptiste Hie|
+| Synthesis of the snare drum sound                      |                             |Martin Bacqueville|
+| Synthesis of the cymbal sound                          |                             |Léo Morel|
+| Synthesis of the triangle sound                        |                             |Baptiste Dewaele|
+| Synthesis of the Trombone sound                         |                             |Léo Morel|
+| Synthesis of the Tuba sound                       |                             |Léo Morel|
 | Definition of virtual instruments                      |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
