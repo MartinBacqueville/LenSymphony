@@ -103,7 +103,7 @@ public final class LenSymphony {
             Instrument instrument;
             switch (partId) {
                 case "P1": 
-                    instrument = Instrument.PIANO; 
+                    instrument = Instrument.SNARE_DRUM; 
                     break;
                 case "P2": 
                     instrument = Instrument.GUITAR; 
@@ -112,7 +112,7 @@ public final class LenSymphony {
                     instrument = Instrument.FLUTE_ALIEN; 
                     break;
                 case "P4": 
-                    instrument = Instrument.XYLONPHONE; 
+                    instrument = Instrument.SNARE_DRUM; 
                     break;
                 case "P5": 
                     instrument = Instrument.HARP; 
