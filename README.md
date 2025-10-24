@@ -10,7 +10,6 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
-skinparam classAttributeIconSize 0
 
 ' ===== ENUMS =====
 enum NoteValue {
