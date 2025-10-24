@@ -23,7 +23,7 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
      * The single instance of the SoundSynthesizer. 
      */
     private static final NoteSynthesizer INSTANCE = new SnareDrumSynthesizer();
-
+    private final Random random = new Random();
     /**
      * Private constructor to prevent external instantiation.
      * 
@@ -46,15 +46,15 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] synthetisedSound =SoundSynthesizer.getInstance().synthesize(note, tempo, volume);
         int size = (note.getDuration(tempo)*SAMPLE_RATE)/1000;
+        double[] synthetisedSound = new double[size];
         double frequency = note.getFrequency();
         if (frequency != 0) {
 
             double a = 0.01;
             double et;
             for(int i=0; i<size;i++) {
-                double r = new Random().nextDouble(-1,1);
+                double r = random.nextDouble(-1,1);
                 double t = i /(double) SAMPLE_RATE;
                 if (t<a) {
                     et=t/a;
@@ -63,10 +63,6 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
                 }
                 double s=volume*et*r;
                 synthetisedSound[i] = s;
-            }
-        } else {
-            for(int i = 0; i<size; i++) {
-                synthetisedSound[i] = 0;
             }
         }
         return synthetisedSound;

@@ -20,6 +20,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.TriangleSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TubaSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoAlienSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneSynthesizer;
 
 /**
  * The Instruments enumeration
