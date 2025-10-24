@@ -11,7 +11,7 @@ This library is composed of the following classes:
 
 ```plantuml
 skinparam classAttributeIconSize 0
-@startuml
+
 ' ===== ENUMS =====
 enum NoteValue {
     WHOLE
@@ -265,7 +265,13 @@ class TriangleSynthesizer {
         - TriangleSynthesizer()
         + static NoteSynthesizer getInstance()
         + double[] synthesize(Note note, int tempo, double volume)
-    }
+}
+
+class VolumeDecorator {
+    -volumeMultiplier : double
+    +VolumeDecorator(NoteSynthesizer decoratedSynthesizer, double volumeMultiplier)
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
 
 TriangleSynthesizer --> Note : uses
 MusicSynthesizer <|.. MultiVoiceSynthesizer
@@ -283,6 +289,7 @@ TromboneSynthesizer --> NoteSynthesizer : uses
 TubaSynthesizer --> NoteSynthesizer : uses
 BassDrumSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
+VolumeDecorator --> NoiseSynthesizerDecorator : uses
 VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
 VibratoAlienSynthesizer --> NoiseSynthesizerDecorator : uses
 HarmonicsSynthesizerDecorator --> NoiseSynthesizerDecorator : uses
@@ -298,7 +305,6 @@ Piece --> Staff : uses
 LenSymphony --> Piece : uses
 LenSymphony --> SimpleMusicSynthesizer : uses
 LenSymphony --> SoundSynthesizer : uses
-@enduml
 ```
 
 ## Feature list
