@@ -120,7 +120,7 @@ public final class LenSymphony {
                     instrument = Instrument.CYMBAL; 
                     break;
                 default: 
-                    instrument = Instrument.XYLONPHONE; 
+                    instrument = Instrument.XYLOPHONE; 
                     break;
             }
 
