@@ -84,7 +84,7 @@ public final class LenSymphony {
      * @throws Exception If any error occurs.
      */
     public static void main(String[] args) throws Exception {
-        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-3.xml"); 
+        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-1.xml"); 
 
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
@@ -103,7 +103,7 @@ public final class LenSymphony {
             Instrument instrument;
             switch (partId) {
                 case "P1": 
-                    instrument = Instrument.SNARE_DRUM; 
+                    instrument = Instrument.XYLOPHONE; 
                     break;
                 case "P2": 
                     instrument = Instrument.GUITAR; 
@@ -127,7 +127,7 @@ public final class LenSymphony {
                     instrument = Instrument.PIANO; 
                     break;
                 default: 
-                    instrument = Instrument.XYLONPHONE; 
+                    instrument = Instrument.XYLOPHONE; 
                     break;
             }
 

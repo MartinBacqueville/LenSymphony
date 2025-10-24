@@ -14,8 +14,10 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TapDanceSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoAlienSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.XylophoneSynthesizer;
 
 /**
  * The Instruments enumeration
