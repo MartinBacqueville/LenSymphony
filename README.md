@@ -333,8 +333,8 @@ LenSymphony --> SoundSynthesizer : uses
 | Synthesis of the Trombone sound                         |                             |Léo Morel|
 | Synthesis of the Tuba sound                       |                             |Léo Morel|
 | Definition of virtual instruments                      |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Synthesis of the ensemble piece sound                  |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie|
+| Command line management                                |                             |Martin Bacqueville|
 
 ## Team
 
