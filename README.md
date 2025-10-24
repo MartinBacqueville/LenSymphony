@@ -10,7 +10,8 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
-
+@startuml
+skinparam classAttributeIconSize 0
 ' ===== ENUMS =====
 enum NoteValue {
     WHOLE
@@ -297,6 +298,7 @@ Piece --> Staff : uses
 LenSymphony --> Piece : uses
 LenSymphony --> SimpleMusicSynthesizer : uses
 LenSymphony --> SoundSynthesizer : uses
+@enduml
 ```
 
 ## Feature list
