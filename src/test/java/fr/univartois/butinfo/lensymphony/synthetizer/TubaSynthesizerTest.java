@@ -11,10 +11,21 @@ import fr.univartois.butinfo.lensymphony.notes.NoteValue;
 import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import fr.univartois.butinfo.lensymphony.synthesizer.TubaSynthesizer;
 
+/**
+ * The tests for the TubaSynthesizer class
+ *
+ * @author Léo Morel
+ *
+ * @version 0.1.0
+ */
 class TubaSynthesizerTest {
 
     private static final int SAMPLE_RATE = 44100;
-
+    
+    /**
+	 * Tests that the synthesized sound array has the correct length
+	 * and contains non-zero values for a typical note.
+	 */
     @Test
     void testSynthesizeFunction() {
         MusicNote note = new MusicNote(NotePitch.of(PitchClass.C, 2), NoteValue.HALF);
@@ -29,7 +40,9 @@ class TubaSynthesizerTest {
         assertEquals(size, synthetisedSound.length, "array size must be correct");
         assertNotEquals(0.0, synthetisedSound[10], "sound shouldn't be null");
     }
-
+    /**
+     * Tests that the synthesized sound array has the expected length
+     */
     @Test
     void testZeroFrequency() {
         MusicNote note = new MusicNote(NotePitch.of(PitchClass.C, 0), NoteValue.QUARTER);

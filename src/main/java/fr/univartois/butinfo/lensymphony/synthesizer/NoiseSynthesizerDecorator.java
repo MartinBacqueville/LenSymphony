@@ -14,7 +14,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
 public class NoiseSynthesizerDecorator extends NoteSynthesizerDecorator {
 	
 	/**
-	 * niveau de bruit
+	 * The noise level to be added to the synthesized note
 	 */
 	private final double noiseLevel;
 	

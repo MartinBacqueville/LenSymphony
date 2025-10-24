@@ -64,9 +64,69 @@ public final class LenSymphony {
      *        MusicXML file to play.
      *
      */
+<<<<<<< HEAD
     public static void main(String[] args) {
         MusicCommand command = new MusicCommand();
         command.run(args);
+=======
+    public static void main(String[] args) throws Exception {
+        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-4.xml");
+        SAXParserFactory factory = SAXParserFactory.newInstance();
+        SAXParser saxParser = factory.newSAXParser();
+
+        MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
+        saxParser.parse(musicFile, handler);
+
+        Map<String, List<Note>> parts = handler.getParts();
+
+        List<MusicSynthesizer> synthList = new ArrayList<>();
+
+        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) { 
+            String partId = entry.getKey();
+            List<Note> notes = entry.getValue();
+
+            Instrument instrument;
+            switch (partId) {
+                case "P1": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P2": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P3": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P4": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P5": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                case "P6": 
+                    instrument = Instrument.PIANO; 
+                    break;
+                default: 
+                    instrument = Instrument.PIANO; 
+                    break;
+            }
+
+            Staff staff = new Staff(notes, instrument);
+
+            Piece piece = new Piece(handler.getTempo());
+            piece.addStaff(staff);
+
+            MusicSynthesizer synth = new SimpleMusicSynthesizer(
+                piece.getTempo(), staff, noteSynthesizer, piece
+            );
+
+            synthList.add(synth);
+        }
+
+        MultiVoiceSynthesizer multiSynth = new MultiVoiceSynthesizer(synthList);
+
+        multiSynth.synthesize();
+        multiSynth.play();
+>>>>>>> 6146dbbe6c54afca1f713e691e24cc35f78f5818
     }
 
 

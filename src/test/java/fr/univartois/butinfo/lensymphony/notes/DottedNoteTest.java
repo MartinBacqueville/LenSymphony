@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Baptiste Dewaele
  * 
  */
-public class DottedNoteTest {
+class DottedNoteTest {
 
     private Note baseNote;
     private DottedNote dottedNote;
@@ -35,19 +35,26 @@ public class DottedNoteTest {
             return duration;
         }
     }
-
+    /**
+	 * Sets up the test environment before each test.
+	 */
     @BeforeEach
     void setUp() {
         baseNote = new MockNote(440.0, 1000); // 440 Hz, 1000 ms
         dottedNote = new DottedNote(baseNote);
     }
-
+    /**
+	 * Tests that the frequency of the dotted note matches the base note.
+	 *
+	 * */
     @Test
     void testGetFrequency() {
         assertEquals(baseNote.getFrequency(), dottedNote.getFrequency(),
                 "The dotted note should have the same frequency as the original note.");
     }
-
+    /**
+     * Tests that the duration of the dotted note is 1.5 times the base note duration.
+     */
     @Test
     void testGetDuration() {
         int tempo = 120;
@@ -55,7 +62,9 @@ public class DottedNoteTest {
         assertEquals(expected, dottedNote.getDuration(tempo),
                 "The dotted note duration should be 1.5 times the base note duration.");
     }
-
+    /**
+	 * Tests that the duration of the dotted note is correctly calculated for different tempos.
+	 */
     @Test
     void testGetDurationWithDifferentTempos() {
         int[] tempos = {60, 90, 120, 200};

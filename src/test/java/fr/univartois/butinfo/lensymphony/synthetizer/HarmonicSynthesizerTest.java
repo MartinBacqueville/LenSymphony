@@ -29,7 +29,10 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
  */
 class HarmonicSynthesizerTest {
 private static final int SAMPLE_RATE = 44100;
-    
+
+	/**
+	 * Tests the synthesize function of the HarmonicSynthesizerDecorator
+	 */
     @Test
     void testSynthesizeFunction() {
         MusicNote note = new MusicNote(NotePitch.of(PitchClass.C, 5), NoteValue.EIGHTH);

@@ -2,6 +2,13 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+/**
+ * The BassDrumSynthesizer class is responsible for synthesizing bass drum sounds
+ * using a simple algorithm that modulates frequency and applies an exponential decay envelope.
+ * 
+ * @author Jean-Baptiste Hie
+ * @version 1.0.0
+ */
 public class BassDrumSynthesizer implements NoteSynthesizer {
 
 	/**
