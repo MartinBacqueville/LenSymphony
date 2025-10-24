@@ -307,30 +307,30 @@ LenSymphony --> SoundSynthesizer : uses
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |Baptiste Dewaele           |
-| Representation of a note/silence value                 |                             |Baptiste Dewaele           |
-| Representation of a musical note                       |                             |Martin Bacqueville|
-| Representation of a silence                            |                             |Martin Bacqueville|
-| Representation of a point on a note                    |                             |Baptiste Dewaele           |
-| Representation of a tie between notes                  |                             |Jean-Baptiste Hie           |
-| Representation of a staff                              |                             |Martin Bacqueville           |
-| Traversal of notes/silences in a staff                 |                             |Jean-Baptiste Hie           |
-| Representation of a musical piece                      |                             |Léo Morel           |
-| Creation of musical elements (notes, silences)         |                             |Jean-Baptiste Hie|
-| Generation of the "pure" sound for a note              |                             |Léo Morel  |
-| Addition of harmonics to the sound of a note           |                             |Martin Bacqueville & Léo Morel           |
-| Application of an ADSR envelope to the sound of a note |                             |Baptiste Dewaele|
-| Application of a vibrato to the sound of a note        |                             |Jean-Baptiste Hie|
-| Addition of random noise to the sound of a note        |                             |Jean-Baptiste Hie|
-| Synthesis of the bass drum sound                       |                             |Jean-Baptiste Hie|
-| Synthesis of the snare drum sound                      |                             |Martin Bacqueville|
-| Synthesis of the cymbal sound                          |                             |Léo Morel|
-| Synthesis of the triangle sound                        |                             |Baptiste Dewaele|
-| Synthesis of the Trombone sound                         |                             |Léo Morel|
-| Synthesis of the Tuba / Alien Flute sound                       |                             |Léo Morel|
-| Definition of virtual instruments                      |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
-| Synthesis of the ensemble piece sound                  |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie|
-| Command line management                                |                             |Martin Bacqueville|
+| Representation of a note's pitch (name + octave)       |/|Baptiste Dewaele           |
+| Representation of a note/silence value                 |/                             |Baptiste Dewaele           |
+| Representation of a musical note                       |Composit                             |Martin Bacqueville|
+| Representation of a silence                            |Composit                             |Martin Bacqueville|
+| Representation of a point on a note                    |Decorator                             |Baptiste Dewaele           |
+| Representation of a tie between notes                  |Decorator                              |Jean-Baptiste Hie           |
+| Representation of a staff                              |Composit                             |Martin Bacqueville           |
+| Traversal of notes/silences in a staff                 |Iterator                     |Jean-Baptiste Hie           |
+| Representation of a musical piece                      |Composit                             |Léo Morel           |
+| Creation of musical elements (notes, silences)         |Constructor                             |Jean-Baptiste Hie|
+| Generation of the "pure" sound for a note              |Strategy                             |Léo Morel  |
+| Addition of harmonics to the sound of a note           |Decorator                             |Martin Bacqueville & Léo Morel           |
+| Application of an ADSR envelope to the sound of a note |Decorator                             |Baptiste Dewaele|
+| Application of a vibrato to the sound of a note        |Decorator                             |Jean-Baptiste Hie|
+| Addition of random noise to the sound of a note        |Decorator                             |Jean-Baptiste Hie|
+| Synthesis of the bass drum sound                       |Strategy                              |Jean-Baptiste Hie|
+| Synthesis of the snare drum sound                      |Strategy                              |Martin Bacqueville|
+| Synthesis of the cymbal sound                          |Strategy                              |Léo Morel|
+| Synthesis of the triangle sound                        |Strategy                              |Baptiste Dewaele|
+| Synthesis of the Trombone sound                         |Strategy                              |Léo Morel|
+| Synthesis of the Tuba / Alien Flute sound                       |Strategy                              |Léo Morel|
+| Definition of virtual instruments                      |Constructor                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
+| Synthesis of the ensemble piece sound                  |Composit                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie|
+| Command line management                                |/                             |Martin Bacqueville|
 
 ## Team
 
