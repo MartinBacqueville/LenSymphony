@@ -6,11 +6,17 @@ import org.junit.jupiter.api.Test;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.synthesizer.BassDrumSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-
+/**
+ * Tests for the BassDrumSynthesizer class
+ *
+ * @author Martin Bacqueville
+ *
+ * @version 1.0.0
+ */
 public class BassDrumSynthesizerTest {
 
     /**
-     * Petite classe interne simulant une note basique pour les tests.
+     * A simple Note implementation for testing
      */
     private static class TestNote implements Note {
         private final int duration;
@@ -36,17 +42,21 @@ public class BassDrumSynthesizerTest {
             return "TestNote[" + frequency + "Hz, " + duration + "ms]";
         }
     }
-
+    /**
+	 * Tests that the synthesized samples are not null and have expected properties
+	 */
     @Test
     void testSynthesizeReturnsNonNullArray() {
-        Note note = new TestNote(1000, 60.0); // 1 seconde
+        Note note = new TestNote(1000, 60.0); 
         BassDrumSynthesizer synth = (BassDrumSynthesizer) BassDrumSynthesizer.getInstance();
         double[] samples = synth.synthesize(note, 120, 1.0);
 
         assertNotNull(samples, "Le tableau de samples ne doit pas être nul");
         assertTrue(samples.length > 0, "Le tableau doit contenir des échantillons");
     }
-
+    /*
+     * Tests that the synthesized samples decay over time
+     */
     @Test
     void testSamplesDecayOverTime() {
         Note note = new TestNote(1000, 60.0);
@@ -65,14 +75,18 @@ public class BassDrumSynthesizerTest {
 
         assertTrue(avgEnd < avgStart, "L’amplitude doit décroître avec le temps (enveloppe exponentielle)");
     }
-
+    /**
+     * Tests that BassDrumSynthesizer is a singleton
+     */
     @Test
     void testSingletonInstance() {
         NoteSynthesizer s1 = BassDrumSynthesizer.getInstance();
         NoteSynthesizer s2 = BassDrumSynthesizer.getInstance();
         assertSame(s1, s2, "BassDrumSynthesizer doit être un singleton");
     }
-
+    /**
+	 * Tests that the synthesized samples stay within a reasonable range
+	 */
     @Test
     void testOutputWithinValidRange() {
         Note note = new TestNote(1000, 60.0);

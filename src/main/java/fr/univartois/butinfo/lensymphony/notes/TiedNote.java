@@ -3,6 +3,15 @@ package fr.univartois.butinfo.lensymphony.notes;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The TiedNote class represents a group of notes that are tied together.
+ * The duration of the TiedNote is the sum of the durations of the individual notes,
+ * while the frequency is that of the first note in the tie.
+ *
+ * @author Jean-Baptiste Hie
+ *
+ * @version 0.1.0
+ */
 public class TiedNote implements Note {
 	/**
 	 * The list of tied notes

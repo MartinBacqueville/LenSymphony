@@ -5,8 +5,18 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The tests for the TiedNote class
+ *
+ * @author Jean-Baptiste Hie
+ *
+ * @version 0.1.0
+ */
 public class TiedNoteTest {
-
+	
+	/**
+	 * Test getDuration with two tied notes
+	 */
     @Test
     void testGetDurationWith2Notes() {
         Note n1 = new Note() {
@@ -26,7 +36,9 @@ public class TiedNoteTest {
 
         assertEquals(300, tied.getDuration(120), "The total duration should be the sum of the tied notes' durations");
     }
-
+    /**
+	 * Test getFrequency returns the frequency of the first note
+	 */
     @Test
     void testGetFrequencyFirstNote() {
         Note n1 = new Note() {
@@ -43,7 +55,9 @@ public class TiedNoteTest {
 
         assertEquals(440.0, tied.getFrequency(), "The frequency should be that of the first tied note");
     }
-
+    /**
+     * Test adding a note to a TiedNote
+     */
     @Test
     void testAddNote() {
         Note n1 = new Note() {
@@ -63,7 +77,10 @@ public class TiedNoteTest {
 
         assertEquals(250, tied.getDuration(100), "After adding a note, the total duration should be updated correctly");
     }
-
+    
+    /**
+	 * Test TiedNote with an empty list of notes
+	 */
     @Test
     void testTiedEmptyNote() {
         List<Note> notes = new ArrayList<>();

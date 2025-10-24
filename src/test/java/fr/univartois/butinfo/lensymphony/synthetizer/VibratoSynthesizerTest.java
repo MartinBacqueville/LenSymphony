@@ -8,6 +8,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests for the VibratoSynthesizer class
+ *
+ * @author Jean-Baptiste Hie
+ * 
+ * @version 1.0.1
+ */
 class VibratoSynthesizerTest {
 
     static class FakeNoteSynth implements NoteSynthesizer {
@@ -24,7 +31,9 @@ class VibratoSynthesizerTest {
             return samples;
         }
     }
-
+    /**
+	 * Test that VibratoSynthesizer correctly delegates to the underlying NoteSynthesizer
+	 */
     @Test
     void testDelegation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 2.0});
@@ -32,17 +41,18 @@ class VibratoSynthesizerTest {
 
         vib.synthesize(null, 120, 1.0);
 
-        assertTrue(base.called, "Le synthétiseur décoré doit être appelé.");
+        assertTrue(base.called);
     }
-
-@Test
+    /**
+     * Test that VibratoSynthesizer adds variation to the synthesized samples
+     */
+    @Test
     void testVibratoAddsVariation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0});
         VibratoSynthesizer vib = new VibratoSynthesizer(base, 1.0, 2.0);
 
         double[] result = vib.synthesize(null, 100, 1.0);
 
-        // On s'attend à ce que le vibrato ait ajouté des valeurs non nulles
         boolean hasVariation = false;
         for (double r : result) {
             if (Math.abs(r) > 1e-6) {
@@ -51,10 +61,13 @@ class VibratoSynthesizerTest {
             }
         }
 
-        assertTrue(hasVariation, "Le vibrato doit ajouter des variations aux échantillons.");
+        assertTrue(hasVariation);
     }
-
-@Test
+    
+    /**
+	 * Test that different depth settings affect the amplitude of the vibrato effect
+	 */
+    @Test
     void testDepthAffectsAmplitude() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0});
         VibratoSynthesizer vibLow = new VibratoSynthesizer(base, 0.1, 2.0);
@@ -69,9 +82,11 @@ class VibratoSynthesizerTest {
             maxHigh = Math.max(maxHigh, Math.abs(high[i]));
         }
 
-        assertTrue(maxHigh > maxLow, "Une plus grande profondeur doit produire une variation plus importante.");
+        assertTrue(maxHigh > maxLow);
     }
-
+    /**
+     * Test that different speed settings affect the oscillation frequency of the vibrato effect
+     */
     @Test
     void testSpeedAffectsOscillation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0, 0.0, 0.0});
@@ -80,13 +95,10 @@ class VibratoSynthesizerTest {
 
         double[] slow = vibSlow.synthesize(null, 100, 1.0);
         double[] fast = vibFast.synthesize(null, 100, 1.0);
-
-        // Le vibrato rapide doit osciller plus souvent (changement de signe plus fréquent)
         int changesSlow = countSignChanges(slow);
         int changesFast = countSignChanges(fast);
 
-        assertTrue(changesFast >= changesSlow,
-                "Un vibrato plus rapide doit générer plus d'oscillations dans les échantillons.");
+        assertTrue(changesFast >= changesSlow);
     }
 
     private int countSignChanges(double[] data) {

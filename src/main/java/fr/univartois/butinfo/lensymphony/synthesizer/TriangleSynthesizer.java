@@ -1,14 +1,15 @@
-/**
- * This file is part of the lensymphony project.
- *
- * (c) 2025 [Your Name]
- * All rights reserved.
- */
 
 package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
+/**
+ * A synthesizer that generates triangle waveforms for musical notes.
+ *
+ * @author Baptiste Dewaele
+ *
+ * @version 0.1.0
+ */
 public class TriangleSynthesizer implements NoteSynthesizer {
 
     private static final NoteSynthesizer INSTANCE = new TriangleSynthesizer();
@@ -28,7 +29,14 @@ public class TriangleSynthesizer implements NoteSynthesizer {
     public static NoteSynthesizer getInstance() {
         return INSTANCE;
     }
-
+    /**
+	 * Synthesizes the given note into an array of audio samples using a triangle waveform.
+	 *
+	 * @param note   The note to synthesize.
+	 * @param tempo  The tempo in beats per minute.
+	 * @param volume The volume multiplier (0.0 to 1.0).
+	 * @return An array of audio samples representing the synthesized note.
+	 */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         int duration = note.getDuration(tempo);

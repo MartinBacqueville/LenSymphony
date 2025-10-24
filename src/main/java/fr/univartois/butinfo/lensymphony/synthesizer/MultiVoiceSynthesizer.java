@@ -2,6 +2,13 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import java.util.List;
 
+/**
+ * The MultiVoiceSynthesizer class that mixes multiple MusicSynthesizers
+ *
+ * @author Jean-Baptiste Hie
+ *
+ * @version 0.1.0
+ */
 public class MultiVoiceSynthesizer implements MusicSynthesizer {
 
     private final List<MusicSynthesizer> synthesizers;
@@ -9,14 +16,18 @@ public class MultiVoiceSynthesizer implements MusicSynthesizer {
     public MultiVoiceSynthesizer(List<MusicSynthesizer> synthesizers) {
         this.synthesizers = synthesizers;
     }
-
+    /**
+	 * Synthesize all underlying synthesizers
+	 */
     @Override
     public void synthesize() {
         for (MusicSynthesizer synth : synthesizers) {
             synth.synthesize();
         }
     }
-
+    /**
+     * Get the mixed samples from all underlying synthesizers
+     */
     @Override
     public double[] getSamples() {
 

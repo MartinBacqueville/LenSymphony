@@ -80,7 +80,6 @@ class TestADSR {
      */
     @Test
     void testAttackPhaseIncreasesVolume() {
-        // Crée 1 seconde de son constant à amplitude 1.0
         double[] samples = new double[SAMPLE_RATE];
         for (int i = 0; i < samples.length; i++) {
             samples[i] = 1.0;
@@ -92,7 +91,6 @@ class TestADSR {
         Note note = new FakeNote(1000);
         double[] result = adsr.synthesize(note, 120, 1.0);
         
-        // Pendant l'attack (0 à 0.2s), le volume doit augmenter linéairement
         int attackEnd = (int)(0.2 * SAMPLE_RATE);
         assertTrue(result[0] < result[attackEnd / 2], "Le volume doit augmenter pendant l'attack");
         assertTrue(result[attackEnd / 2] < result[attackEnd - 1], "Le volume doit continuer d'augmenter");
@@ -116,7 +114,6 @@ class TestADSR {
         Note note = new FakeNote(1000);
         double[] result = adsr.synthesize(note, 120, 1.0);
         
-        // Pendant le decay (0.1s à 0.3s), le volume doit diminuer vers sustain
         int decayStart = (int)(0.1 * SAMPLE_RATE);
         int decayEnd = (int)(0.3 * SAMPLE_RATE);
         
@@ -142,7 +139,6 @@ class TestADSR {
         Note note = new FakeNote(1000);
         double[] result = adsr.synthesize(note, 120, 1.0);
         
-        // Pendant le sustain (0.2s à 0.9s), le volume doit rester constant
         int sustainStart = (int)(0.25 * SAMPLE_RATE);
         int sustainMid = (int)(0.5 * SAMPLE_RATE);
         int sustainEnd = (int)(0.85 * SAMPLE_RATE);
@@ -170,7 +166,6 @@ class TestADSR {
         Note note = new FakeNote(1000);
         double[] result = adsr.synthesize(note, 120, 1.0);
         
-        // Pendant le release (0.8s à 1.0s), le volume doit diminuer vers 0
         int releaseStart = (int)(0.8 * SAMPLE_RATE);
         int releaseMid = (int)(0.9 * SAMPLE_RATE);
         int releaseEnd = SAMPLE_RATE - 1;
@@ -197,11 +192,9 @@ class TestADSR {
         FakeNoteSynthesizer fakeSynth = new FakeNoteSynthesizer(samples);
         ADSR adsr = new ADSR(fakeSynth, 0.1, 0.1, 0.7, 0.1);
         
-        Note note = new FakeNote(500); // Note de 0.5s
+        Note note = new FakeNote(500); 
         double[] result = adsr.synthesize(note, 120, 1.0);
-        
-        // Après la durée de la note, v doit être 0
-        int afterDuration = (int)(0.6 * SAMPLE_RATE);
+                int afterDuration = (int)(0.6 * SAMPLE_RATE);
         if (afterDuration < result.length) {
             assertEquals(0.0, result[afterDuration], 0.001, 
                 "Le volume doit être 0 après la fin de la note");
