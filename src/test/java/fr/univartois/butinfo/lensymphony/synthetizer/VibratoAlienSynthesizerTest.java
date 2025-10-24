@@ -99,8 +99,8 @@ class VibratoAlienSynthesizerTest {
             maxLow = Math.max(maxLow, Math.abs(low[i]));
             maxHigh = Math.max(maxHigh, Math.abs(high[i]));
         }
-
-        assertTrue(maxHigh > maxLow);
+        double diff = maxHigh - maxLow;
+        assertTrue(diff > 1e-3 );
     }
 
     @Test
