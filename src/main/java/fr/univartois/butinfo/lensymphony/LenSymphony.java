@@ -84,8 +84,7 @@ public final class LenSymphony {
      * @throws Exception If any error occurs.
      */
     public static void main(String[] args) throws Exception {
-        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-1.xml"); 
-
+        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-4.xml");
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
 
@@ -96,35 +95,29 @@ public final class LenSymphony {
 
         List<MusicSynthesizer> synthList = new ArrayList<>();
 
-        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) {
+        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) { 
             String partId = entry.getKey();
             List<Note> notes = entry.getValue();
 
             Instrument instrument;
             switch (partId) {
                 case "P1": 
-                    instrument = Instrument.XYLOPHONE; 
+                    instrument = Instrument.PIANO; 
                     break;
                 case "P2": 
-                    instrument = Instrument.GUITAR; 
+                    instrument = Instrument.PIANO; 
                     break;
                 case "P3": 
-                    instrument = Instrument.FLUTE_ALIEN; 
+                    instrument = Instrument.TRIANGLE; 
                     break;
                 case "P4": 
                     instrument = Instrument.SNARE_DRUM; 
                     break;
                 case "P5": 
-                    instrument = Instrument.HARP; 
+                    instrument = Instrument.BASS_DRUM; 
                     break;
                 case "P6": 
-                    instrument = Instrument.FLUTE; 
-                    break;
-                case "P7": 
-                    instrument = Instrument.VIOLIN; 
-                    break;
-                case "P8": 
-                    instrument = Instrument.PIANO; 
+                    instrument = Instrument.CYMBAL; 
                     break;
                 default: 
                     instrument = Instrument.XYLOPHONE; 
