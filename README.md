@@ -219,6 +219,61 @@ class VibratoAlienSynthesizer {
     +synthesize(Note note, int tempo, double volume) : double[]
 }
 
+class BassDrumSynthesizer {
+    -F_START : double
+    -F_END : double
+    -DECAY : double
+    -INSTANCE : NoteSynthesizer
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class TubaSynthesizer {
+    -ATTACK : double
+    -DECAY : double
+    -VIBRATORATE : double
+    -VIBRATODEPTH : NoteSynthesizer
+    -INSTANCE : NoteSynthesizer
+    -TubaSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class TromboneSynthesizer {
+    -ATTACK : double
+    -DECAY : double
+    -VIBRATORATE : double
+    -VIBRATODEPTH : NoteSynthesizer
+    -INSTANCE : NoteSynthesizer
+    -TromboneSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class CymbalSynthesizer {
+    -ATTACK : double
+    -DECAY : double
+    -INSTANCE : NoteSynthesizer
+    -random : random
+    -CymbalSynthesizer()
+    +getInstance() : NoteSynthesizer
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+class TriangleSynthesizer {
+        - static final NoteSynthesizer INSTANCE
+        - TriangleSynthesizer()
+        + static NoteSynthesizer getInstance()
+        + double[] synthesize(Note note, int tempo, double volume)
+}
+
+class VolumeDecorator {
+    -volumeMultiplier : double
+    +VolumeDecorator(NoteSynthesizer decoratedSynthesizer, double volumeMultiplier)
+    +synthesize(Note note, int tempo, double volume) : double[]
+}
+
+TriangleSynthesizer --> Note : uses
 MusicSynthesizer <|.. MultiVoiceSynthesizer
 Note <|.. FermataOn
 FermataOn o--> Note : decorates
@@ -230,6 +285,7 @@ BasicNoteFactory ..> AbstractNoteFactory : uses
 SimpleMusicSynthesizer --> NoteSynthesizer : uses
 SoundSynthesizer --> NoteSynthesizer : uses
 SimpleMusicSynthesizer --> Note : uses
+VolumeDecorator --> NoiseSynthesizerDecorator : uses
 VibratorSynthesizer --> NoiseSynthesizerDecorator : uses
 VibratoAlienSynthesizer --> NoiseSynthesizerDecorator : uses
 HarmonicsSynthesizerDecorator --> NoiseSynthesizerDecorator : uses
@@ -273,8 +329,8 @@ LenSymphony --> SoundSynthesizer : uses
 | Synthesis of the timpani sound                         |                             |           |
 | Synthesis of the xylophone sound                       |                             |           |
 | Definition of virtual instruments                      |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie           |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Synthesis of the ensemble piece sound                  |                             |Martin Bacqueville, Léo Morel, Baptiste Dewaele, Jean-Baptiste Hie|
+| Command line management                                |                             |Martin Bacqueville|
 
 ## Team
 
