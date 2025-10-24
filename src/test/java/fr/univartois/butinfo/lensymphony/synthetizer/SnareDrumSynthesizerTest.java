@@ -17,7 +17,10 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
 class SnareDrumSynthesizerTest {
 	private static final int SAMPLE_RATE = 44100;
 	
-	
+	/**
+	 * Tests that the synthesized sound array has the correct length
+	 * and contains non-zero values for a typical note.
+	 */
 	@Test
     void testSynthesizeFunction() {
 		MusicNote note = new MusicNote(NotePitch.of(PitchClass.C, 5), NoteValue.EIGHTH);

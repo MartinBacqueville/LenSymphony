@@ -11,7 +11,7 @@ package fr.univartois.butinfo.lensymphony.notes;
 /**
  * Le type Rest
  *
- * @author marve
+ * @author Martin Bacqueville
  *
  * @version 0.1.0
  */

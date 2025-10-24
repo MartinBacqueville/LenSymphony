@@ -108,19 +108,19 @@ public final class LenSymphony {
                     instrument = Instrument.PIANO; 
                     break;
                 case "P3": 
-                    instrument = Instrument.TRIANGLE; 
+                    instrument = Instrument.PIANO; 
                     break;
                 case "P4": 
-                    instrument = Instrument.SNARE_DRUM; 
+                    instrument = Instrument.PIANO; 
                     break;
                 case "P5": 
-                    instrument = Instrument.BASS_DRUM; 
+                    instrument = Instrument.PIANO; 
                     break;
                 case "P6": 
-                    instrument = Instrument.CYMBAL; 
+                    instrument = Instrument.PIANO; 
                     break;
                 default: 
-                    instrument = Instrument.XYLOPHONE; 
+                    instrument = Instrument.PIANO; 
                     break;
             }
 

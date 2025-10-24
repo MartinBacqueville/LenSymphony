@@ -21,10 +21,16 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
 
 /**
- * Test minimal pour vérifier le fonctionnement du NoiseSynthesizerDecorator.
+ * The tests for the NoiseSynthesizerDecorator class
+ *
+ * @author Léo Morel
+ *
+ * @version 0.1.0
  */
 class NoiseSynthesizerDecoratorTest {
-	
+	/**
+	 * Test constructor with invalid noise amplitude
+	 */
 	@Test
 	void testNoiseAddedOnNoteList() {
 		NoteSynthesizer base = SoundSynthesizer.getInstance();
@@ -46,7 +52,9 @@ class NoiseSynthesizerDecoratorTest {
 
         assertTrue(changed, "noise has to modify at least one sample");
     }
-	
+	/**
+	 * Test noise amplitude correctness
+	 */
 	@Test
 	void testNoiseAmplitude() {
 	    NoteSynthesizer base = SoundSynthesizer.getInstance();

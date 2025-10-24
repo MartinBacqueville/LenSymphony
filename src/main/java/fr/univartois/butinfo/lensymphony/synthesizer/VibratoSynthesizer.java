@@ -3,30 +3,31 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * Applique un effet de vibrato à un synthétiseur de notes.
- *
- * Le vibrato est une modulation périodique de la hauteur (fréquence),
- * ici simulée en ajoutant une variation sinusoïdale à chaque échantillon.
+ * synthesises note with a vibrato effect
+ * @author Jean-Baptiste Hie
+ * 
+ * @version 1.0.0
  */
 public class VibratoSynthesizer extends NoteSynthesizerDecorator {
 
     /**
-     * Profondeur du vibrato (amplitude de la variation).
+     * vibrato depth
      */
     private final double depth;
 
     /**
-     * Vitesse du vibrato en Hertz.
+     * vibrato speed (Hz)
      */
     private final double speed;
 
 
     /**
-     * Construit un synthétiseur décoré ajoutant un effet de vibrato.
+     * constructs a VibratoSynthesizer
      *
-     * @param decoratedSynthesizer Le synthétiseur de base à décorer.
-     * @param depth Profondeur du vibrato.
-     * @param speed Vitesse du vibrato (Hz).
+     * @param decoratedSynthesizer the NoteSynthesizer to decorate
+     * @param depth the depth of the vibrato effect
+     * @param speed the speed of the vibrato effect in Hz
+     * 
      * 
      */
     public VibratoSynthesizer(NoteSynthesizer decoratedSynthesizer,double depth, double speed) {
@@ -36,13 +37,13 @@ public class VibratoSynthesizer extends NoteSynthesizerDecorator {
     }
     
 	/**
-	 * Synthétise une note avec un effet de vibrato.
+	 * Synthétises a note with a vibrato effect.
 	 *
-	 * @param note   La note à synthétiser.
-	 * @param tempo  Le tempo en BPM.
-	 * @param volume Le volume de la note (0.0 à 1.0).
-	 * @return Un tableau d’échantillons audio représentant la note synthétisée avec
-	 *         vibrato.
+	 * @param note the note to synthetises
+	 * @param tempo the tempo in beats per minute
+	 * @param volume the volume (0.0 to 1.0)
+	 * @return the synthesized audio samples with vibrato effect
+	 * 
 	 */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
