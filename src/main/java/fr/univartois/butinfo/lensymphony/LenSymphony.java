@@ -23,26 +23,9 @@
 
 package fr.univartois.butinfo.lensymphony;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import javax.xml.parsers.SAXParser;
-import javax.xml.parsers.SAXParserFactory;
-
-import fr.univartois.butinfo.lensymphony.musicxml.MusicXMLSaxParser;
 import fr.univartois.butinfo.lensymphony.notes.AbstractNoteFactory;
 import fr.univartois.butinfo.lensymphony.notes.BasicNoteFactory;
-import fr.univartois.butinfo.lensymphony.notes.Instrument;
-import fr.univartois.butinfo.lensymphony.notes.Note;
-import fr.univartois.butinfo.lensymphony.notes.Piece;
-import fr.univartois.butinfo.lensymphony.notes.Staff;
-import fr.univartois.butinfo.lensymphony.synthesizer.MultiVoiceSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
 
 /**
@@ -55,7 +38,6 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
  * @version 0.1.0
  */
 public final class LenSymphony {
-
     /**
      * The note factory used to create notes.
      * TODO: You have to set it with your own implementation.
@@ -81,66 +63,12 @@ public final class LenSymphony {
      * @param args The command line arguments, which must contain exactly the path to the
      *        MusicXML file to play.
      *
-     * @throws Exception If any error occurs.
      */
-    public static void main(String[] args) throws Exception {
-        File musicFile = new File("src/main/java/fr/univartois/butinfo/lensymphony/mystere-4.xml");
-        SAXParserFactory factory = SAXParserFactory.newInstance();
-        SAXParser saxParser = factory.newSAXParser();
-
-        MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
-        saxParser.parse(musicFile, handler);
-
-        Map<String, List<Note>> parts = handler.getParts();
-
-        List<MusicSynthesizer> synthList = new ArrayList<>();
-
-        for (Map.Entry<String, List<Note>> entry : parts.entrySet()) { 
-            String partId = entry.getKey();
-            List<Note> notes = entry.getValue();
-
-            Instrument instrument;
-            switch (partId) {
-                case "P1": 
-                    instrument = Instrument.PIANO; 
-                    break;
-                case "P2": 
-                    instrument = Instrument.PIANO; 
-                    break;
-                case "P3": 
-                    instrument = Instrument.TRIANGLE; 
-                    break;
-                case "P4": 
-                    instrument = Instrument.SNARE_DRUM; 
-                    break;
-                case "P5": 
-                    instrument = Instrument.BASS_DRUM; 
-                    break;
-                case "P6": 
-                    instrument = Instrument.CYMBAL; 
-                    break;
-                default: 
-                    instrument = Instrument.XYLOPHONE; 
-                    break;
-            }
-
-            Staff staff = new Staff(notes, instrument);
-
-            Piece piece = new Piece(handler.getTempo());
-            piece.addStaff(staff);
-
-            MusicSynthesizer synth = new SimpleMusicSynthesizer(
-                piece.getTempo(), staff, noteSynthesizer, piece
-            );
-
-            synthList.add(synth);
-        }
-
-        MultiVoiceSynthesizer multiSynth = new MultiVoiceSynthesizer(synthList);
-
-        multiSynth.synthesize();
-        multiSynth.play();
+    public static void main(String[] args) {
+        MusicCommand command = new MusicCommand();
+        command.run(args);
     }
+
 
 
 
