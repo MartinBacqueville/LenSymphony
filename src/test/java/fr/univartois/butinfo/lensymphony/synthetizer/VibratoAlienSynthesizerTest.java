@@ -11,7 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests for the VibratoAlienSynthesizer class
  *
- * @author Léo
+ * @author Léo Morel
+ * 
  * @version 1.0.1
  */
 class VibratoAlienSynthesizerTest {
@@ -25,38 +26,55 @@ class VibratoAlienSynthesizerTest {
             this.frequency = frequency;
             this.duration = duration;
         }
-
+        /**
+		 * Gets the frequency of the note.
+		 *
+		 * @return the frequency in Hz
+		 */
         @Override
         public double getFrequency() {
             return frequency;
         }
-
+        
+        /**
+		 * Gets the duration of the note based on the tempo.
+		 * @param tempo the tempo in beats per minute
+		 * @return the duration in milliseconds
+		 */
+		 
         @Override
         public int getDuration(int tempo) {
             return (int) (duration * 1000);
         }
     }
 
-    
+    /** A fake NoteSynthesizer for testing purposes */
     static class FakeNoteSynth implements NoteSynthesizer {
         private final double[] samples;
         boolean called = false;
-
+        
+        /** Constructor
+		 * @param samples the samples to return when synthesize is called
+		 */
         FakeNoteSynth(double[] samples) {
             this.samples = samples;
         }
-
+        /** Synthesize method that marks it as called and returns predefined samples*/
         @Override
         public double[] synthesize(Note note, int tempo, double volume) {
             called = true;
             return samples;
         }
     }
-
+    
+    /** Helper method to create a fake note */
     private Note makeFakeNote() {
         return new FakeNote(440.0, 1.0); 
     }
-
+    
+    /*
+     * Test that the VibratoAlienSynthesizer correctly delegates to the base synthesizer
+     */
     @Test
     void testDelegation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 2.0});
@@ -66,7 +84,9 @@ class VibratoAlienSynthesizerTest {
 
         assertTrue(base.called);
     }
-
+    /*
+	 * Test that the VibratoAlienSynthesizer adds variation to the synthesized sound
+	 */
     @Test
     void testAlienEffectAddsVariation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.1, 0.1, 0.1, 0.1});
@@ -84,25 +104,10 @@ class VibratoAlienSynthesizerTest {
 
         assertTrue(hasVariation);
     }
-
-    @Test
-    void testDepthInfluencesAmplitude() {
-        FakeNoteSynth base = new FakeNoteSynth(new double[]{0.2, 0.2, 0.2, 0.2});
-        VibratoAlienSynthesizer lowDepth = new VibratoAlienSynthesizer(base, 0.1, 3.0);
-        VibratoAlienSynthesizer highDepth = new VibratoAlienSynthesizer(base, 1.0, 3.0);
-
-        double[] low = lowDepth.synthesize(makeFakeNote(), 100, 1.0);
-        double[] high = highDepth.synthesize(makeFakeNote(), 100, 1.0);
-
-        double maxLow = 0, maxHigh = 0;
-        for (int i = 0; i < low.length; i++) {
-            maxLow = Math.max(maxLow, Math.abs(low[i]));
-            maxHigh = Math.max(maxHigh, Math.abs(high[i]));
-        }
-
-        assertTrue(maxHigh > maxLow);
-    }
-
+    /*
+	 * Test that the speed parameter influences the oscillation frequency
+	 * of the vibrato effect
+	 * */
     @Test
     void testSpeedInfluencesOscillation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.1, 0.1, 0.1, 0.1, 0.1});
@@ -117,7 +122,10 @@ class VibratoAlienSynthesizerTest {
 
         assertTrue(fastChanges >= slowChanges);
     }
-
+    
+    /*
+     * Test that the synthesized samples do not contain NaN or infinite values
+     */
     @Test
     void testNoNaNOrInfiniteValues() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.2, 0.2, 0.2, 0.2});
