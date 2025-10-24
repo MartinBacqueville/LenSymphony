@@ -8,6 +8,12 @@ synthesize the sound of a complete musical piece using virtual instruments.
 ## Overview
 
 This library is composed of the following classes:
+```plantuml
+@startuml
+Alice -> Bob: Hello
+Bob --> Alice: Hi
+@enduml
+```
 
 ```plantuml
 skinparam classAttributeIconSize 0
