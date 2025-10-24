@@ -42,6 +42,7 @@ public class TriangleSynthesizer implements NoteSynthesizer {
         int duration = note.getDuration(tempo);
         int numSamples = (int) (SAMPLE_RATE * duration / 1000.0);
         double[] samples = new double[numSamples];
+
         if (note.getFrequency() != 0) {
             for (int sample = 0; sample < numSamples; sample++) {
                 double t = sample / (double) SAMPLE_RATE;

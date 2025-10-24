@@ -35,13 +35,15 @@ class VibratoSynthesizerTest {
 	 * Test that VibratoSynthesizer correctly delegates to the underlying NoteSynthesizer
 	 */
     @Test
-    void testDelegation() {
+    void testSynthesizeDelegatesToBaseSynth() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 2.0});
         VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 5.0);
 
         vib.synthesize(null, 120, 1.0);
 
         assertTrue(base.called);
+<<<<<<< HEAD
+=======
     }
     /**
      * Test that VibratoSynthesizer adds variation to the synthesized samples
@@ -83,31 +85,43 @@ class VibratoSynthesizerTest {
         }
 
         assertTrue(maxHigh > maxLow);
+>>>>>>> 6146dbbe6c54afca1f713e691e24cc35f78f5818
     }
     /**
      * Test that different speed settings affect the oscillation frequency of the vibrato effect
      */
     @Test
-    void testSpeedAffectsOscillation() {
-        FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0, 0.0, 0.0});
-        VibratoSynthesizer vibSlow = new VibratoSynthesizer(base, 1.0, 1.0);
-        VibratoSynthesizer vibFast = new VibratoSynthesizer(base, 1.0, 10.0);
+    void testVibratoAddsVariation() {
+        FakeNoteSynth base = new FakeNoteSynth(new double[]{0.0, 0.0, 0.0});
+        VibratoSynthesizer vib = new VibratoSynthesizer(base, 1.0, 1.0);
 
+<<<<<<< HEAD
+        double[] result = vib.synthesize(null, 100, 1.0);
+
+        // Vérifie que le vibrato est bien ajouté
+        assertEquals(0.0, result[0], 1e-9);
+        assertEquals(Math.sin(2 * Math.PI * 1 * 1.0), result[1], 1e-9);
+        assertEquals(Math.sin(2 * Math.PI * 1 * 2.0), result[2], 1e-9);
+=======
         double[] slow = vibSlow.synthesize(null, 100, 1.0);
         double[] fast = vibFast.synthesize(null, 100, 1.0);
         int changesSlow = countSignChanges(slow);
         int changesFast = countSignChanges(fast);
 
         assertTrue(changesFast >= changesSlow);
+>>>>>>> 6146dbbe6c54afca1f713e691e24cc35f78f5818
     }
 
-    private int countSignChanges(double[] data) {
-        int count = 0;
-        for (int i = 1; i < data.length; i++) {
-            if (Math.signum(data[i]) != Math.signum(data[i - 1])) {
-                count++;
-            }
+    @Test
+    void testDepthAndSpeedAffectOutput() {
+        FakeNoteSynth base = new FakeNoteSynth(new double[]{1.0, 1.0, 1.0});
+        VibratoSynthesizer vib = new VibratoSynthesizer(base, 0.5, 2.0);
+
+        double[] result = vib.synthesize(null, 100, 1.0);
+
+        // Doit osciller autour de 1.0
+        for (double r : result) {
+            assertTrue(r >= 0.5 && r <= 1.5);
         }
-        return count;
     }
 }

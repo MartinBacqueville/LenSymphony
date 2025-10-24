@@ -33,11 +33,12 @@ public class TromboneSynthesizer implements NoteSynthesizer {
 	 */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
+        if (note.getFrequency() == 0) {
+            return new double[0];
+        }
+
         int size = (note.getDuration(tempo) * SAMPLE_RATE) / 1000;
         double[] samples = new double[size];
-        if (note.getFrequency() == 0) {
-            return samples;
-        }
         for (int i = 0; i < size; i++) {
             double t = i / (double) SAMPLE_RATE;
             double envelope = t < ATTACK ? t / ATTACK : Math.exp(-(t - ATTACK) / DECAY);
