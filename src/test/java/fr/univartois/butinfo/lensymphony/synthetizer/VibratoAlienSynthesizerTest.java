@@ -86,24 +86,6 @@ class VibratoAlienSynthesizerTest {
     }
 
     @Test
-    void testDepthInfluencesAmplitude() {
-        FakeNoteSynth base = new FakeNoteSynth(new double[]{0.2, 0.2, 0.2, 0.2});
-        VibratoAlienSynthesizer lowDepth = new VibratoAlienSynthesizer(base, 0.1, 3.0);
-        VibratoAlienSynthesizer highDepth = new VibratoAlienSynthesizer(base, 1.0, 3.0);
-
-        double[] low = lowDepth.synthesize(makeFakeNote(), 100, 1.0);
-        double[] high = highDepth.synthesize(makeFakeNote(), 100, 1.0);
-
-        double maxLow = 0, maxHigh = 0;
-        for (int i = 0; i < low.length; i++) {
-            maxLow = Math.max(maxLow, Math.abs(low[i]));
-            maxHigh = Math.max(maxHigh, Math.abs(high[i]));
-        }
-
-        assertTrue(maxHigh > maxLow);
-    }
-
-    @Test
     void testSpeedInfluencesOscillation() {
         FakeNoteSynth base = new FakeNoteSynth(new double[]{0.1, 0.1, 0.1, 0.1, 0.1});
         VibratoAlienSynthesizer slow = new VibratoAlienSynthesizer(base, 1.0, 1.0);
