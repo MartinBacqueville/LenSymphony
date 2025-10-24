@@ -16,7 +16,7 @@ public class CymbalSynthesizer implements NoteSynthesizer {
 	private static final  NoteSynthesizer INSTANCE = new CymbalSynthesizer();
 	
 	private static final double ATTACK = 0.01;
-    private static final double DECAY = 0.2;
+    private static final double DECAY = 0.06;
 
     private final Random random = new Random();
 	
@@ -37,11 +37,11 @@ public class CymbalSynthesizer implements NoteSynthesizer {
 	 */
 	@Override
     public double[] synthesize(Note note, int tempo, double volume) {
+        if (note.getFrequency() == 0) {
+            return new double[0];
+        }
         int size = (note.getDuration(tempo)*SAMPLE_RATE)/1000;        
         double[] samples = new double[size];
-        if (note.getFrequency() == 0) {
-            return samples;
-        }
         for (int i = 0; i < size; i++) {
             double t = i / (double) SAMPLE_RATE;
             double envelope;
@@ -51,7 +51,7 @@ public class CymbalSynthesizer implements NoteSynthesizer {
                 envelope = Math.exp((ATTACK - t) / DECAY);
             }
             double randomD = random.nextDouble(-1,1);
-            double signal = volume * envelope * randomD * Math.sin(4000 * Math.PI * t);
+            double signal = volume * envelope * randomD * Math.sin(8000 * Math.PI * t);
             samples[i] = signal;
         }
         return samples;
