@@ -8,6 +8,7 @@
 package fr.univartois.butinfo.lensymphony.notes;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.ADSR;
+import fr.univartois.butinfo.lensymphony.synthesizer.BassDrumSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.ComplexNoteSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.CymbalSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsSynthesizerDecorator;
@@ -15,6 +16,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.NoiseSynthesizerDecorator;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SnareDrumSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SoundSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.TriangleSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.TubaSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoAlienSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.VibratoSynthesizer;
@@ -73,7 +75,13 @@ public enum Instrument {
     
     TRONBONNE(TubaSynthesizer.getInstance()),
     
-	TUBA(TubaSynthesizer.getInstance());
+	TUBA(TubaSynthesizer.getInstance()),
+	
+	TRIANGLE(TriangleSynthesizer.getInstance()),
+	
+	BASS_DRUM(BassDrumSynthesizer.getInstance()),
+	
+	SNARE_DRUM(SnareDrumSynthesizer.getInstance());
 
     /**
      * The synthetiser
